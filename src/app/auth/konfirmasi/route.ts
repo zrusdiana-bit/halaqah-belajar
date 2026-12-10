@@ -1,12 +1,12 @@
 import { NextResponse, type NextRequest } from "next/server";
 import type { EmailOtpType } from "@supabase/supabase-js";
 import { createServerClient } from "@/lib/supabase/server";
+import { tujuanAman } from "@/lib/auth";
 
 // Tujuan tautan di email (konfirmasi akun dan lupa kata sandi).
 export async function GET(request: NextRequest) {
   const { searchParams, origin } = request.nextUrl;
-  const lanjut = searchParams.get("lanjut") ?? "/beranda";
-  const tujuan = lanjut.startsWith("/") && !lanjut.startsWith("//") ? lanjut : "/beranda";
+  const tujuan = tujuanAman(searchParams.get("lanjut"));
   const supabase = await createServerClient();
 
   const code = searchParams.get("code");

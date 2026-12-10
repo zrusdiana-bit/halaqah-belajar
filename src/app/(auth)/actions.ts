@@ -3,14 +3,9 @@
 import { redirect } from "next/navigation";
 import { headers } from "next/headers";
 import { createServerClient } from "@/lib/supabase/server";
-import { terjemahkanGalat, validasiDaftar } from "@/lib/auth";
+import { terjemahkanGalat, tujuanAman, validasiDaftar } from "@/lib/auth";
 
 export type HasilForm = { galat?: string; sukses?: string } | undefined;
-
-function tujuanAman(lanjut: FormDataEntryValue | null): string {
-  const s = typeof lanjut === "string" ? lanjut : "";
-  return s.startsWith("/") && !s.startsWith("//") ? s : "/beranda";
-}
 
 async function alamatSitus() {
   if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL;

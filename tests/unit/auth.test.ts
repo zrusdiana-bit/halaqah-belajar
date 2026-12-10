@@ -20,3 +20,13 @@ describe("terjemahkanGalat", () => {
   it("falls back to a generic message", () =>
     expect(terjemahkanGalat("something odd")).toBe("Terjadi kesalahan. Silakan coba lagi."));
 });
+
+import { tujuanAman } from "@/lib/auth";
+
+describe("tujuanAman", () => {
+  it("keeps internal paths", () => expect(tujuanAman("/materi/abc?x=1")).toBe("/materi/abc?x=1"));
+  it("blocks protocol-relative URLs", () => expect(tujuanAman("//evil.com")).toBe("/beranda"));
+  it("blocks backslash tricks", () => expect(tujuanAman("/\\evil.com")).toBe("/beranda"));
+  it("blocks absolute URLs", () => expect(tujuanAman("https://evil.com")).toBe("/beranda"));
+  it("defaults when empty", () => expect(tujuanAman(null)).toBe("/beranda"));
+});

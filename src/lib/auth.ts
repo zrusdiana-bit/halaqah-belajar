@@ -19,3 +19,11 @@ const PETA_GALAT: [RegExp, string][] = [
 export function terjemahkanGalat(pesan: string): string {
   return PETA_GALAT.find(([pola]) => pola.test(pesan))?.[1] ?? "Terjadi kesalahan. Silakan coba lagi.";
 }
+
+/** Hanya izinkan pengalihan ke halaman di situs ini sendiri. */
+export function tujuanAman(lanjut: unknown): string {
+  const s = typeof lanjut === "string" ? lanjut : "";
+  if (!s.startsWith("/") || s.startsWith("//") || s.includes("\\")) return "/beranda";
+  const u = new URL(s, "http://situs.lokal");
+  return u.origin === "http://situs.lokal" ? u.pathname + u.search : "/beranda";
+}
