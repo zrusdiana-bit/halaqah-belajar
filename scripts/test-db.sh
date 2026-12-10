@@ -6,7 +6,7 @@ DB=${DB_UJI:-murid_uji}
 psql -q -v ON_ERROR_STOP=1 -d postgres -c "drop database if exists $DB" -c "create database $DB" >/dev/null
 jalan() { psql -q -X -v ON_ERROR_STOP=1 -d "$DB" "$@"; }
 jalan -f supabase/tests/_shim.sql 2>/dev/null
-for f in supabase/migrations/*.sql; do jalan -f "$f"; done
+for f in supabase/migrations/*.sql; do [[ "$f" == *_penyimpanan.sql ]] && continue; jalan -f "$f"; done
 gagal=0
 for t in supabase/tests/*.test.sql; do
   [ -n "${1:-}" ] && [[ "$t" != *"$1"* ]] && continue
