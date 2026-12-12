@@ -19,9 +19,9 @@ grant usage on schema auth to anon, authenticated, service_role;
 grant execute on function auth.uid() to anon, authenticated, service_role;
 
 grant usage on schema public to anon, authenticated, service_role;
-alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
-alter default privileges in schema public grant all on sequences to anon, authenticated, service_role;
-alter default privileges in schema public grant execute on functions to anon, authenticated, service_role;
+-- Proyek Supabase baru tidak lagi memberi hak tabel otomatis; migrasi harus memberi sendiri.
+revoke execute on all functions in schema public from public;
+alter default privileges in schema public revoke execute on functions from public;
 
 -- Alat bantu uji
 create schema if not exists uji;
