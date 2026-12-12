@@ -19,7 +19,10 @@ export async function masuk(_: HasilForm, form: FormData): Promise<HasilForm> {
     email: String(form.get("email") ?? "").trim(),
     password: String(form.get("sandi") ?? ""),
   });
-  if (error) return { galat: terjemahkanGalat(error.message) };
+  if (error) {
+    console.error("masuk gagal:", error.status, error.code, error.message);
+    return { galat: terjemahkanGalat(error.message) };
+  }
   redirect(tujuanAman(form.get("lanjut")));
 }
 
@@ -41,7 +44,10 @@ export async function daftar(_: HasilForm, form: FormData): Promise<HasilForm> {
       emailRedirectTo: `${await alamatSitus()}/auth/konfirmasi?lanjut=/profil`,
     },
   });
-  if (error) return { galat: terjemahkanGalat(error.message) };
+  if (error) {
+    console.error("daftar gagal:", error.status, error.code, error.message);
+    return { galat: terjemahkanGalat(error.message) };
+  }
   if (!data.session) {
     return { sukses: "Pendaftaran berhasil. Periksa email Anda untuk mengonfirmasi akun, lalu masuk." };
   }
