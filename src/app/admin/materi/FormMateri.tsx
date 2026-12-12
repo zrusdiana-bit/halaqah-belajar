@@ -37,7 +37,7 @@ export function FormMateri({
         contentType: "application/pdf",
       });
       setMengunggah(false);
-      if (error) return setGalatUnggah("Gagal mengunggah PDF. Periksa koneksi lalu coba lagi.");
+      if (error) return setGalatUnggah(`Gagal mengunggah PDF (${error.message}). Periksa koneksi lalu coba lagi.`);
       form.set("pdf_path", path);
     }
     kirim(form);
