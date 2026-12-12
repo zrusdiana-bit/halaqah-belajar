@@ -23,8 +23,12 @@ export const ambilSesi = cache(async () => {
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) redirect("/masuk");
-  const { data: profil } = await supabase.from("profiles").select("*").eq("id", user.id).single<Profil>();
-  if (!profil) redirect("/masuk");
+  const { data: profil, error } = await supabase.from("profiles").select("*").eq("id", user.id).maybeSingle<Profil>();
+  if (!profil) {
+    // Jangan arahkan ke /masuk: middleware akan memantulkan pengguna yang sudah masuk (putaran tanpa akhir).
+    console.error("profil tidak ditemukan:", user.id, error?.code, error?.message);
+    redirect("/akun-bermasalah");
+  }
   return { supabase, user, profil };
 });
 
