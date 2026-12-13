@@ -1,6 +1,6 @@
 # Panduan memasang Kelas Online
 
-Kelas online menumpang pada website halaqah yang sudah berjalan. Database (Supabase) dan alamat webnya (Vercel) sama. Setelah terpasang, kelas online bisa dibuka di **alamat-website-Anda/kelas**, misalnya `https://halaqah-belajar.vercel.app/kelas`.
+Kelas online menumpang pada website halaqah yang sudah berjalan. Database (Supabase) dan alamat webnya (Vercel) sama. Kelas online memakai logo dan warna Fawaid Ad-Durus Al-Islami. Setelah terpasang, kelas online bisa dibuka di **alamat-website-Anda/kelas**, misalnya `https://halaqah-belajar.vercel.app/kelas`.
 
 Pemasangan cukup sekali dan butuh sekitar 10 menit.
 
@@ -8,10 +8,12 @@ Pemasangan cukup sekali dan butuh sekitar 10 menit.
 
 1. Buka **supabase.com**, lalu masuk ke proyek website halaqah.
 2. Di menu kiri, klik **SQL Editor**, lalu klik **New query**.
-3. Buka file `supabase/migrations/20261213000010_kelas_online.sql`. File yang sama juga ada di Project Files dengan nama `pasang-kelas-online.sql`. Salin seluruh isinya, tempel di SQL Editor, lalu klik **Run**.
-4. Pastikan muncul tulisan **Success. No rows returned**.
+3. Jalankan dua file berikut **berurutan**, masing-masing satu kali. Caranya: salin seluruh isi file, tempel di SQL Editor, lalu klik **Run**.
+   - `supabase/migrations/20261213000010_kelas_online.sql` (di Project Files: `pasang-kelas-online.sql`)
+   - `supabase/migrations/20261213000011_kelas_materi.sql` (di Project Files: `pasang-kelas-online-2-materi.sql`)
+4. Pastikan setiap kali muncul tulisan **Success. No rows returned**.
 
-Jalankan file ini **satu kali saja**. Jangan jalankan ulang `pasang-sekaligus.sql`, karena tabel halaqah sudah ada.
+Jika file pertama sudah pernah dijalankan, cukup jalankan file kedua. Jangan jalankan ulang `pasang-sekaligus.sql`, karena tabel halaqah sudah ada.
 
 ## Langkah 2: Izinkan alamat /kelas untuk tautan email
 
@@ -28,8 +30,9 @@ Begitu perubahan ini digabung (merge) ke cabang `main` di GitHub, Vercel otomati
 
 1. Buka `alamat-website-anda/kelas`. Halaman info kelas akan tampil.
 2. Klik **Masuk** dan gunakan akun admin website halaqah Anda. Panel **admin kelas online** akan terbuka.
-3. Di tab **Kelas & landing**, ubah nama pengajar, tanggal angkatan, kuota, dan nomor WhatsApp admin, lalu klik **Simpan pengaturan**.
-4. Coba daftar dengan email lain untuk melihat alur peserta.
+3. Di tab **Kelas**, ubah nama kelas, nama pengajar, tanggal angkatan, kuota, dan nomor WhatsApp admin, lalu klik **Simpan pengaturan**.
+4. Di tab **Materi**, ganti contoh materi "Adab Menuntut Ilmu" dengan materi Ustadz sendiri.
+5. Coba daftar dengan email lain untuk melihat alur peserta.
 
 ## Cara kerja singkat
 
@@ -43,4 +46,10 @@ Begitu perubahan ini digabung (merge) ke cabang `main` di GitHub, Vercel otomati
 
 ## Mengubah materi atau soal
 
-Materi dan soal ada di `public/kelas/index.html` (bagian `const BAB`), sedangkan kunci jawabannya ada di tabel `ko_kunci`. Urutan soal dan pilihan di kedua tempat harus sama. Untuk menambah atau mengganti materi, minta bantuan Claude agar keduanya diubah bersamaan.
+Semua materi diatur dari panel admin, tab **Materi**, tanpa menyentuh kode:
+
+- **Bab:** judul, judul Arab (boleh kosong), isi materi, dan tautan audio MP3 (boleh kosong). Di kolom isi, tulis satu paragraf per baris. Awali baris dengan `- ` untuk membuat daftar. Baris yang ditulis dengan huruf Arab otomatis tampil sebagai kotak dalil.
+- **Soal:** setiap bab memiliki soal pilihan ganda (2 sampai 4 pilihan). Tandai huruf jawaban yang benar. Urutan pilihan diacak otomatis untuk setiap peserta.
+- Setiap bab perlu **minimal satu soal**, karena bab berikutnya baru terbuka setelah tes bab sebelumnya dikerjakan.
+- Bab baru selalu ditambahkan di akhir. Hanya bab terakhir yang bisa dihapus, dan nilai tes bab itu ikut terhapus.
+- Materi yang terpasang di awal, "Adab Menuntut Ilmu" (4 bab), hanyalah contoh. Silakan periksa dan ganti sesuai materi kajian Ustadz.
