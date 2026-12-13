@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kelas Online · Fawaid Ad-Durus Al-Islami</title>
+<meta name="description" content="Kelas online Fawaid Ad-Durus Al-Islami: materi per bab, tes harian, kuis latihan, papan peringkat, dan sertifikat ber-QR.">
+<meta name="theme-color" content="#17364A">
+<link rel="icon" type="image/png" href="/kelas/ikon-fb.png">
+<link rel="apple-touch-icon" href="/kelas/ikon-fb.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&family=Amiri:wght@400;700&family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--d:light-dark(#17364A,#132E40);--dt:light-dark(#0F2838,#0B1F2C);--a:#A47B50;--at:light-dark(#7E5A35,#D8B48A);--am:light-dark(#F4ECE2,#33291F);
+--bg:light-dark(#FFFFFF,#0E1A22);--bg2:light-dark(#F7F4F0,#14232E);--ink:light-dark(#17262F,#E8EEF2);--mu:light-dark(#5B6A73,#9FB1BC);--ln:light-dark(#E3DED6,#243746);
+--ok:light-dark(#15795A,#5BD1A5);--okm:light-dark(#E2F4EC,#173A2E);--card:light-dark(#fff,#15252F)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}a{color:inherit}
+h1,h2,.serif{font-family:"Playfair Display",Georgia,serif;font-weight:700}
+button,input,select,textarea{font:inherit;color:inherit}
+.ar{font-family:Amiri,"Traditional Arabic",serif;direction:rtl;unicode-bidi:isolate;line-height:1.7}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}@media(min-width:900px){.w{padding:0 48px}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:12px;border:0;font-weight:700;cursor:pointer;text-decoration:none;font-size:15px}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.b1{background:var(--a);color:#fff}.b2{background:var(--d);color:#fff}.b3{background:transparent;border:1.5px solid var(--ln)}.bk{min-height:36px;padding:6px 12px;font-size:13.5px;border-radius:10px}.blok{width:100%}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+input,select,textarea{width:100%;min-height:46px;border:1.5px solid var(--ln);border-radius:12px;padding:10px 12px;background:var(--bg);font-size:16px}
+label{display:block;font-weight:600;font-size:14px;margin:0 0 6px}.fl{margin-bottom:14px}.hint{font-size:13px;color:var(--mu);margin-top:4px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}.seg label{flex:1;margin:0}.seg input{position:absolute;opacity:0;width:1px;height:1px}.seg span{display:flex;align-items:center;justify-content:center;min-height:44px;border:1.5px solid var(--ln);border-radius:12px;padding:6px 12px;font-weight:600;cursor:pointer}.seg input:checked+span{border-color:var(--d);background:var(--d);color:#fff}.seg input:focus-visible+span{outline:3px solid var(--a)}
+.chip{display:inline-block;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:600;background:var(--bg2);color:var(--mu)}.chip.ok{background:var(--okm);color:var(--ok)}.chip.ak{background:var(--am);color:var(--at)}
+.kotak{background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:18px}
+.info{display:flex;gap:10px;background:var(--am);color:var(--at);border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-size:14.5px;z-index:99;max-width:calc(100% - 32px);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.demo{font-size:13px;color:var(--mu);text-align:center;margin-top:14px}
+/* landing */
+.top{position:sticky;top:0;z-index:20;background:var(--dt);color:#fff}.top .w{display:flex;align-items:center;gap:12px;height:62px}
+.logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em;text-decoration:none;flex:1}.logo img{height:36px;width:auto;display:block}.logo span{font-size:12.5px;line-height:1.25;font-weight:600;letter-spacing:.02em;border-left:1px solid rgba(255,255,255,.3);padding-left:10px}
+.top a.ms{color:#fff;text-decoration:none;font-weight:600;font-size:14px;border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:8px 14px}
+.hero{background:var(--d);color:#fff;overflow:hidden}.hero .w{display:grid;gap:28px;padding-top:40px;padding-bottom:0}@media(min-width:900px){.hero .w{grid-template-columns:1.1fr .9fr;align-items:end;padding-top:70px}}
+.hero .tx{padding-bottom:40px}@media(min-width:900px){.hero .tx{padding-bottom:80px}}
+.pill{display:inline-block;color:#E3C49E;border:1px solid rgba(227,196,158,.5);border-radius:99px;padding:5px 14px;font-size:13px;font-weight:600}
+.hero h1{font-size:clamp(36px,8vw,58px);line-height:1.08;font-weight:700;margin-top:16px;letter-spacing:-.02em}
+.hero .ar{font-size:clamp(28px,6vw,40px);color:#E3C49E;margin-top:6px;text-align:left}
+.hero .tg{font-size:clamp(16px,3.6vw,19px);color:rgba(255,255,255,.88);margin-top:10px;max-width:560px}
+.fakta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-size:14.5px;color:rgba(255,255,255,.92)}.fakta span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--a);margin-right:8px;vertical-align:1px}
+.aksi{margin-top:26px;display:flex;flex-direction:column;gap:8px;max-width:400px}.aksi .btn{min-height:54px;font-size:16.5px}.ket{font-size:13.5px;color:rgba(255,255,255,.8);text-align:center}
+.status{background:rgba(255,255,255,.1);border-radius:16px;padding:16px;margin-top:22px;max-width:520px}.status b{display:block}.status p{font-size:14.5px;color:rgba(255,255,255,.85);margin-top:6px}
+.hp{width:min(280px,72vw);margin:0 auto;background:#0C1416;border-radius:34px;padding:9px;box-shadow:0 30px 60px rgba(0,0,0,.35);margin-bottom:-40px}
+.hp .scr{background:var(--bg2);color:var(--ink);border-radius:26px;overflow:hidden;font-size:11.5px;line-height:1.45;height:520px}
+.hp .hd{background:var(--dt);color:#fff;padding:18px 14px 12px}.hp .hd small{opacity:.75}.hp .hd b{display:block;font-size:14px}
+.hp .bar{height:7px;background:rgba(255,255,255,.2);border-radius:9px;margin-top:8px}.hp .bar i{display:block;height:100%;width:42%;background:var(--a);border-radius:9px}
+.hp .it{background:var(--card);margin:8px 10px 0;border-radius:12px;padding:9px 10px;display:flex;gap:9px;align-items:center;border:1px solid var(--ln)}.hp .it em{font-style:normal;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-weight:800;background:var(--bg2);flex:none}.hp .it.on{border-color:var(--a)}.hp .it.on em{background:var(--a);color:#fff}.hp .it.ok em{background:var(--okm);color:var(--ok)}
+.hp .it div{flex:1}.hp .it small{display:block;color:var(--mu)}
+.sek{padding:64px 0}.sek.alt{background:var(--bg2)}.lab{font-size:14px;font-weight:700;color:var(--at);margin-bottom:6px}
+.sek h2{font-size:clamp(28px,5vw,40px);line-height:1.1;letter-spacing:-.01em}.sub{color:var(--mu);margin-top:10px;max-width:680px;font-size:16.5px}
+.g4{display:grid;gap:16px;margin-top:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.lk .jm{display:inline-block;font-weight:800;color:var(--at);font-size:14px}.lk h3{font-size:18px;margin:6px 0}.lk p{color:var(--mu);font-size:15px}
+.pilar{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}.pilar h3{font-size:20px}.pilar p{color:var(--mu);margin-top:6px}
+.untuk{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.untuk li{display:flex;gap:10px;background:var(--bg2);border-radius:12px;padding:12px 14px}.untuk li::before{content:"✓";color:var(--ok);font-weight:800}
+.pekan{margin-top:28px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}.pekan .kotak h3{font-size:16px;margin-bottom:8px;color:var(--at)}
+.bab{display:flex;gap:12px;align-items:baseline;padding:9px 0;border-top:1px solid var(--ln)}.bab:first-of-type{border:0}.bab em{font-style:normal;font-weight:800;color:var(--mu);width:28px;flex:none}.bab div{flex:1}.bab .ar{font-size:18px;color:var(--mu);display:block;text-align:left}
+.jadwal{background:var(--dt);color:#fff}.jadwal .sub{color:rgba(255,255,255,.8)}
+.tl{display:grid;gap:0;margin-top:30px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}.tl div{border-top:3px solid rgba(255,255,255,.25);padding:14px 16px 0 0;position:relative}.tl div::before{content:"";position:absolute;top:-9px;left:0;width:15px;height:15px;border-radius:50%;background:var(--dt);border:3px solid rgba(255,255,255,.6)}.tl div.on{border-color:#D8B48A}.tl div.on::before{background:#D8B48A;border-color:#D8B48A}.tl small{display:block;opacity:.75;font-size:13.5px}.tl b{font-size:17px}
+.lulus{display:grid;gap:30px;align-items:center}@media(min-width:900px){.lulus{grid-template-columns:1fr 1fr}}
+.testi{display:grid;gap:16px;margin-top:26px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.testi blockquote{margin:6px 0 10px;font-size:15.5px}.bt{color:var(--a);letter-spacing:2px}
+.guru{display:flex;gap:16px;align-items:center;margin-top:18px}.guru i{width:72px;height:72px;border-radius:18px;background:#fff;border:1px solid var(--ln);display:grid;place-items:center;flex:none;padding:8px}.guru i img{width:100%;height:auto}
+details{border-top:1px solid var(--ln);padding:14px 0}details:last-child{border-bottom:1px solid var(--ln)}summary{font-weight:700;cursor:pointer;font-size:16.5px}details p{color:var(--mu);margin-top:8px}
+.ajak{background:var(--a);color:#fff;text-align:center}.ajak .b2{background:#fff;color:#17364A}.ajak .ar{font-size:34px;text-align:center}.ajak h2{margin-top:4px}.ajak p{margin:10px auto 22px;max-width:560px}.ajak .btn{min-height:54px;font-size:16.5px}
+.kaki{background:var(--dt);color:rgba(255,255,255,.8);text-align:center;font-size:14px;padding:34px 20px 100px}.kaki img{display:block;margin:0 auto 6px;height:48px;width:auto}.kaki .mrk{font-family:Tajawal,sans-serif;font-size:20px;color:#D8B48A;margin-bottom:8px;text-align:center}.kaki a{color:#fff}
+.beku{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--ln);padding:10px 16px;display:flex;gap:12px;align-items:center;z-index:30;transform:translateY(110%);transition:transform .25s}.beku.on{transform:none}.beku div{flex:1;font-size:13px;color:var(--mu)}.beku b{display:block;color:var(--ink);font-size:15px}
+@media(prefers-reduced-motion:reduce){.beku{transition:none}}
+/* app */
+.app{max-width:760px;margin:0 auto;padding:0 16px 90px}
+.apphd{background:var(--dt);color:#fff}.apphd .in{max-width:760px;margin:0 auto;padding:14px 16px;display:flex;align-items:center;gap:10px}.apphd .logo{font-size:15px}.apphd .logo i{width:30px;height:30px;font-size:19px}
+.apphd button{background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:10px;padding:6px 12px;cursor:pointer;min-height:36px;font-size:13.5px}
+.salam{background:var(--d);color:#fff;border-radius:0 0 22px 22px;padding:18px 18px 22px;margin:0 -16px 18px}.salam h2{font-size:22px}.salam p{opacity:.85;font-size:14.5px}
+.prog{height:10px;background:rgba(255,255,255,.2);border-radius:9px;margin-top:12px;overflow:hidden}.prog i{display:block;height:100%;background:var(--a)}
+.nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--ln);display:flex;justify-content:center;z-index:25}.nav a{flex:1;max-width:150px;text-align:center;padding:10px 4px 12px;font-size:12.5px;font-weight:600;text-decoration:none;color:var(--mu)}.nav a.on{color:var(--at)}.nav a span{display:block;font-size:18px;line-height:1.2}
+.unit{display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--ln);border-radius:14px;margin-bottom:10px;background:var(--card);text-decoration:none}.unit em{font-style:normal;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-weight:800;background:var(--bg2);flex:none}.unit div{flex:1}.unit small{display:block;color:var(--mu);font-size:13px}
+.unit.on{border-color:var(--a);box-shadow:0 0 0 1px var(--a)}.unit.on em{background:var(--a);color:#fff}.unit.ok em{background:var(--okm);color:var(--ok)}.unit.lock{opacity:.55}
+.h3{font-size:17px;margin:22px 0 10px}
+.materi{font-size:16.5px}.materi h2{font-size:28px;line-height:1.2}.materi .dalil{font-size:25px;text-align:right;background:var(--am);border-radius:12px;padding:12px 16px;color:var(--ink)}.materi ul{padding-left:22px}.materi li{margin:6px 0}.materi .ar.j{font-size:28px;color:var(--at);text-align:left}.materi p{margin:12px 0}
+.materi table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}.materi td,.materi th{border:1px solid var(--ln);padding:8px 10px;text-align:left}.materi th{background:var(--bg2)}.materi td.ar{text-align:right;font-size:20px}
+.audio{background:var(--bg2);border-radius:14px;padding:14px;font-size:14px;color:var(--mu);margin:14px 0}
+.soal{margin-bottom:18px}.soal p{font-weight:600;margin-bottom:10px}.soal .ar{font-size:22px}
+.opsi{display:block;margin:0 0 8px}.opsi input{position:absolute;opacity:0;width:1px;height:1px}.opsi span{display:block;border:1.5px solid var(--ln);border-radius:12px;padding:10px 14px;cursor:pointer;font-weight:500}.opsi input:checked+span{border-color:var(--d);background:var(--bg2);box-shadow:inset 4px 0 0 var(--d)}.opsi input:focus-visible+span{outline:3px solid var(--a)}
+.opsi.benar span{border-color:var(--ok);background:var(--okm)}.opsi.salah span{border-color:var(--at);background:var(--am)}
+.nilai{font-size:56px;font-weight:800;line-height:1;color:var(--at)}
+.kuis{background:var(--d);color:#fff;border-radius:22px;padding:20px;text-align:center}.kuis .wk{height:8px;background:rgba(255,255,255,.2);border-radius:9px;overflow:hidden;margin:12px 0}.kuis .wk i{display:block;height:100%;background:#D8B48A}.kuis p{font-size:19px;font-weight:700;margin:10px 0 16px}.kuis .ar{font-size:24px}
+.kuis .pg{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}.kuis .pg button{min-height:54px;border-radius:14px;border:0;background:#fff;color:#14262C;font-weight:700;cursor:pointer;font-size:15.5px;padding:8px 12px}.kuis .pg button{color:#17262F}.kuis .pg button.benar{background:#9FDDBE}.kuis .pg button.salah{background:#F2B8A8}
+.tab{display:flex;gap:6px;background:var(--bg2);border-radius:12px;padding:4px;margin:6px 0 14px}.tab button{flex:1;border:0;background:transparent;border-radius:9px;min-height:40px;font-weight:700;cursor:pointer;color:var(--mu)}.tab button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.rk{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid var(--ln)}.rk em{font-style:normal;font-weight:800;width:28px;text-align:center;color:var(--mu)}.rk div{flex:1}.rk.saya{background:var(--am);border-radius:10px;padding-inline:10px}.rk b.n{font-size:17px}
+.sert{background:#fff;color:#17262F;aspect-ratio:1.414;border:10px solid #17364A;outline:2px solid #A47B50;outline-offset:-18px;padding:6% 7%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;container-type:inline-size}
+.sert .lg{width:20cqw;height:auto;margin-bottom:1cqw}.sert .jd{font-family:'Playfair Display',Georgia,serif;font-size:4.6cqw;font-weight:700;color:#17364A;letter-spacing:.04em}.sert small{font-size:2.2cqw;color:#566A70}.sert h3{font-size:5.6cqw;margin:1.2cqw 0;font-family:'Playfair Display',Georgia,serif;color:#7E5A35}.sert p{font-size:2.4cqw}.sert .qr{position:absolute;right:5%;bottom:7%;width:13cqw}.sert .qr svg{width:100%;height:auto;display:block}.sert .kd{position:absolute;left:6%;bottom:8%;font-size:1.9cqw;text-align:left;color:#566A70}
+.scroll{overflow-x:auto}table.adm{width:100%;border-collapse:collapse;font-size:14px}table.adm th,table.adm td{padding:8px 8px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:top}table.adm th{font-size:13px;color:var(--mu)}
+.masuk{max-width:440px;margin:0 auto;padding:30px 16px 60px}.masuk h2{font-size:26px}.masuk .sub{margin:4px 0 18px}
+.atau{text-align:center;color:var(--mu);font-size:13px;margin:16px 0}
+@media print{.apphd,.nav,.np{display:none!important}.app{padding:0}.sert{border-width:8px}}
+</style>
+</head>
+<body>
+<div id="app"><p style="padding:40px;text-align:center">Memuat…</p></div>
+<script src="/kelas/konfigurasi"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script>
+{
+const MEREK='Fawaid Ad-Durus Al-Islami';
+/* ============ koneksi ============ */
+const CFG=window.KELAS_SB||{};
+const app=document.getElementById('app');
+const $=s=>document.querySelector(s);
+const h=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+if(!CFG.url||!window.supabase){app.innerHTML='<p style="padding:40px;text-align:center">Website belum tersambung ke database. Periksa pengaturan Supabase di Vercel.</p>';throw new Error('konfigurasi')}
+const sb=window.supabase.createClient(CFG.url,CFG.key,{auth:{flowType:'implicit',persistSession:true,detectSessionInUrl:true}});
+const S={status:null,user:null,saya:null,admin:false,pulih:false};
+const GALAT={BELUM_TERDAFTAR:'Akun ini belum terdaftar di kelas.',PENDAFTARAN_DITUTUP:'Pendaftaran sedang ditutup.',KUOTA_PENUH:'Kuota kursi sudah penuh.',BAB_BELUM_TERBUKA:'Bab ini belum terbuka.',KESEMPATAN_HABIS:'Kesempatan sudah habis.',JAWABAN_TIDAK_LENGKAP:'Masih ada soal yang belum dijawab.',TES_BELUM_LENGKAP:'Kerjakan dulu semua tes harian.',BELUM_LULUS:'Ulasan bisa ditulis setelah lulus.',BUKAN_ADMIN:'Hanya admin yang boleh.',BAB_BELUM_ADA_SOAL:'Soal bab ini belum disiapkan admin.',HANYA_BAB_TERAKHIR:'Hanya bab terakhir yang bisa dihapus.',PILIHAN_KURANG:'Isi minimal dua pilihan jawaban.',KUNCI_TIDAK_SAH:'Pilih kunci jawaban yang benar.',SOAL_KOSONG:'Isi teks soal.','Invalid login credentials':'Email atau password salah.','Email not confirmed':'Email belum dikonfirmasi. Buka tautan di email Anda.','User already registered':'Email ini sudah terdaftar. Silakan masuk.'};
+const pesan=e=>{const m=(e&&e.message)||String(e);for(const k in GALAT)if(m.includes(k))return GALAT[k];return 'Terjadi kesalahan: '+m};
+async function rpc(f,a){const {data,error}=await sb.rpc(f,a||{});if(error)throw error;return data}
+async function muatStatus(){S.status=await rpc('ko_status');if(!S.saya)BAB=keBAB(S.status.silabus);return S.status}
+async function muatMateri(){if(S.saya)BAB=keBAB(await rpc('ko_materi'));else if(S.status)BAB=keBAB(S.status.silabus)}
+async function muatSaya(){S.saya=S.user?await rpc('ko_saya'):null;return S.saya}
+
+/* ============ alat ============ */
+const K=()=>S.status.atur;
+const BLN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'],HR=['Ahad','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+const tgl=s=>{if(!s)return '-';const [y,m,d]=s.split('-').map(Number),t=new Date(y,m-1,d);return HR[t.getDay()]+', '+d+' '+BLN[m-1]+' '+y};
+const tglP=s=>{if(!s)return '';const [y,m,d]=s.split('-').map(Number);return d+' '+BLN[m-1].slice(0,3)};
+const rupiah=n=>'Rp'+(+n).toLocaleString('id-ID');
+function toast(t){const e=document.createElement('div');e.className='toast';e.setAttribute('role','status');e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),3200)}
+const pergi=r=>{if(location.hash==='#'+r)rute();else location.hash=r};
+const logo=(href='#info')=>`<a class="logo" href="${href}" aria-label="${MEREK} - beranda"><img src="/kelas/logo-fb-tanda-putih.png" alt="" width="84" height="36"><span>Fawaid Ad-Durus<br>Al-Islami</span></a>`;
+/* materi: dari silabus (pengunjung) atau ko_materi (peserta) */
+let BAB=[];
+const keBAB=a=>(a||[]).map(x=>({j:x.judul,ar:x.judul_ar||'',isi:x.isi||'',audio:x.audio||'',s:(x.soal||[]).map(q=>[h(q.teks),q.pilihan])}));
+const PER=()=>Math.max(1,+(S.status&&S.status.atur.babPerPekan)||4);
+const pekan=()=>Array.from({length:Math.max(1,Math.ceil(BAB.length/PER()))},(_,i)=>'Pekan '+(i+1));
+/* isi bab: teks biasa; baris "- " jadi daftar, baris berhuruf Arab jadi dalil */
+function isiHtml(t){let o='',ul=false;String(t||'').split(/\r?\n/).forEach(b=>{b=b.trim();if(!b){if(ul){o+='</ul>';ul=false}return}
+ if(/^[-•]\s+/.test(b)){if(!ul){o+='<ul>';ul=true}o+='<li>'+h(b.replace(/^[-•]\s+/,''))+'</li>';return}
+ if(ul){o+='</ul>';ul=false}
+ const ar=(b.match(/[\u0600-\u06FF]/g)||[]).length;o+=ar>b.length*.5?'<p class="ar dalil">'+h(b)+'</p>':'<p>'+h(b)+'</p>'});return o+(ul?'</ul>':'')}
+const terbaik=a=>a&&a.length?Math.max(...a):null;
+const tesBab=i=>(S.saya&&S.saya.tes[String(i+1)])||[];
+const terbuka=i=>i===0||tesBab(i-1).length>0;
+function acak(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function qrSvg(t){try{const q=qrcode(0,'M');q.addData(t);q.make();return q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){return ''}}
+const urlCek=k=>location.origin+location.pathname+'?kode='+encodeURIComponent(k);
+const arab=o=>/[؀-ۿ]/.test(o)?`<span class="ar" style="font-size:20px">${h(o)}</span>`:h(o);
+const memuat=()=>{app.innerHTML='<p style="padding:60px 20px;text-align:center;color:var(--mu)">Memuat…</p>'};
+async function kunci(btn,f){btn.disabled=true;const t=btn.textContent;btn.textContent='Memproses…';try{return await f()}catch(e){toast(pesan(e));throw e}finally{btn.disabled=false;btn.textContent=t}}
+
+/* ============ landing ============ */
+function landing(){
+ const k=K(),gratis=!(+k.biaya>0),sisa=Math.max(0,(+k.kuota||0)-S.status.terisi),buka=k.buka&&sisa>0;
+ document.title=k.nama+' · '+MEREK;
+ const btn=(c='b1')=>`<a class="btn ${c}" href="#daftar">Daftar sekarang${gratis?', gratis':''}</a>`;
+ const alasan=!k.buka?'Pendaftaran angkatan berikutnya belum dibuka.':'Kuota '+h(k.angkatan)+' sudah penuh.';
+ const hp=`<div class="hp" aria-hidden="true"><div class="scr"><div class="hd"><small>Assalamu'alaikum,</small><b>Fulan</b><small>${h(k.nama)} · Bab 2 dari ${BAB.length}</small><div class="bar"><i></i></div></div>
+  ${BAB.slice(0,6).map((b,i)=>`<div class="it ${i<1?'ok':i===1?'on':''}"><em>${i<1?'✓':i+1}</em><div><b>${h(b.j)}</b><small>${i<1?'Nilai tes 100':i===1?'Terbuka hari ini':'Menunggu'}</small></div></div>`).join('')}</div></div>`;
+ const hero=`<section class="hero"><div class="w"><div class="tx">
+  <span class="pill">${buka?(gratis?'Gratis · ':'')+h(k.angkatan)+' · Mulai '+tglP(k.mulai):'Kelas online'+(gratis?' gratis':'')}</span>
+  <h1>${h(k.nama)}</h1>${k.judulArab?`<div class="ar">${h(k.judulArab)}</div>`:''}<p class="tg">${h(k.tagline)}</p>
+  <div class="fakta">${buka?`<span>${tgl(k.mulai)}</span>`:''}<span>${BAB.length} bab · ${pekan().length} pekan</span><span>Tes harian dan kuis</span><span>Sertifikat ber-QR</span></div>
+  ${buka?`<div class="aksi" id="aksiAtas">${btn()}<div class="ket">Sisa <b>${sisa}</b> dari ${h(k.kuota)} kursi · daftar ±2 menit</div></div>`:`<div class="status"><b>Pendaftaran sedang ditutup</b><p>${alasan}</p></div>`}
+  </div>${hp}</div></section>`;
+ const langkah=[[k.jamRilis,'Bab baru terbuka pukul '+k.jamRilis,'Baca materi ringkas beserta dalilnya. Bisa dibaca ulang kapan saja.'],['Setelah membaca','Tes harian','Tiga soal untuk mengikat pemahaman. Ada '+k.kesempatan+' kesempatan, nilai tertinggi yang dipakai.'],['Akhir pekan','Kuis latihan berwaktu','Jawab cepat untuk mengumpulkan poin. Boleh diulang dan tidak memengaruhi nilai.'],['Setiap saat','Papan peringkat','Lihat posisi Anda di antara teman seangkatan, ikhwan dan akhawat terpisah.']];
+ const sehari=`<section class="sek"><div class="w"><div class="lab">Sehari di kelas</div><h2>Begini alur belajarnya</h2><p class="sub">${h(k.ringkasan)}</p><div class="g4">${langkah.map(x=>`<div class="kotak lk"><span class="jm">${h(x[0])}</span><h3>${h(x[1])}</h3><p>${h(x[2])}</p></div>`).join('')}</div></div></section>`;
+ const pilar=`<section class="sek alt"><div class="w"><div class="pilar">${(k.benefit||[]).map(b=>`<div><h3>${h(b[0])}</h3><p>${h(b[1])}</p></div>`).join('')}</div><ul class="untuk" aria-label="Cocok untuk">${(k.untuk||[]).map(u=>`<li>${h(u)}</li>`).join('')}</ul></div></section>`;
+ const per=PER(),PK=pekan();
+ const materi=`<section class="sek"><div class="w"><div class="lab">Materi</div><h2>${BAB.length} bab dalam ${PK.length} pekan</h2><p class="sub">Satu bab setiap hari aktif, sekitar ${per} bab sepekan. Akhir pekan untuk kuis latihan. Setelah semua bab selesai, ujian akhir menutup rangkaian belajar.</p>
+  <div class="pekan">${PK.map((p,pi)=>`<div class="kotak"><h3>${p}</h3>${BAB.slice(pi*per,pi*per+per).map((b,i)=>`<div class="bab"><em>${pi*per+i+1}</em><div><b>${h(b.j)}</b>${b.ar?`<span class="ar">${h(b.ar)}</span>`:''}</div></div>`).join('')}</div>`).join('')}</div></div></section>`;
+ const jd=[['Pendaftaran sampai',tgl(k.tutupDaftar)],['Kelas dimulai',tgl(k.mulai)+' · '+h(k.jamRilis)+' WIB'],['Masa belajar sampai',tgl(k.selesai)],['Masa toleransi sampai',tgl(k.toleransi)]];
+ const jadwal=buka?`<section class="sek jadwal"><div class="w"><div class="lab" style="color:#E3C49E">Jadwal ${h(k.angkatan)}</div><h2>Kelas dimulai ${tgl(k.mulai)}</h2><div class="tl">${jd.map((x,i)=>`<div class="${i===1?'on':''}"><small>${x[0]}</small><b>${x[1]}</b></div>`).join('')}</div></div></section>`:'';
+ const lul=`<section class="sek alt"><div class="w lulus"><div><div class="lab">Kelulusan</div><h2>Lulus dengan nilai akhir minimal ${h(k.batasLulus)}</h2><p class="sub">Nilai akhir dihitung dari rata-rata tes harian (70%) dan ujian akhir (30%). Peserta yang lulus membuka sertifikat ber-QR dari Beranda, dan siapa pun bisa mengecek keasliannya.</p></div>${sertHtml('Nama Peserta','HB-CONTOH',92,k.angkatan)}</div></section>`;
+ const ul=S.status.ulasan||[];
+ const testi=ul.length?`<section class="sek"><div class="w"><div class="lab">Kata peserta</div><h2>Ulasan alumni</h2><div class="testi">${ul.map(t=>`<figure class="kotak" style="margin:0"><div class="bt" aria-label="${+t.rating} dari 5">${'★'.repeat(+t.rating)}</div><blockquote>“${h(t.teks)}”</blockquote><figcaption><b>${h(t.nama)}</b>${t.kota?' · '+h(t.kota):''}</figcaption></figure>`).join('')}</div></div></section>`:'';
+ const guru=k.pengajar?`<section class="sek${ul.length?' alt':''}"><div class="w"><div class="lab">Pengajar</div><div class="guru"><i><img src="/kelas/logo-fb-tanda.png" alt=""></i><div><b style="font-size:18px">${h(k.pengajar)}</b><div style="color:var(--mu)">${h(k.jabatanPengajar)} · ${MEREK}</div>${k.bioPengajar?`<p style="margin-top:6px">${h(k.bioPengajar)}</p>`:''}</div></div></div></section>`:'';
+ const faq=`<section class="sek ${ul.length?'':'alt'}"><div class="w" style="max-width:860px"><div class="lab">Tanya-jawab</div><h2>Pertanyaan yang sering diajukan</h2><div style="margin-top:16px">${(k.faq||[]).map(q=>`<details><summary>${h(q[0])}</summary><p>${h(q[1])}</p></details>`).join('')}</div></div></section>`;
+ const ajak=`<section class="sek ajak" id="ajak"><div class="w">${buka?`<h2>Mulai ${tgl(k.mulai)}</h2><p>Sisa ${sisa} kursi. Luangkan 15 menit sehari untuk menuntaskan ${h(k.nama)}.</p>${btn('b2')}`:`<h2>Ingin ikut angkatan berikutnya?</h2><p>Pantau pengumuman pembukaan pendaftaran dari pengelola kelas.</p>`}</div></section>`;
+ const wa=k.kontakWa?`<br><a href="https://wa.me/${h(String(k.kontakWa).replace(/\D/g,'').replace(/^0/,'62'))}" target="_blank" rel="noopener">Ada pertanyaan? Chat admin di WhatsApp (${h(k.kontakWa)})</a>`:'';
+ const kaki=`<footer class="kaki"><img src="/kelas/logo-fb-tanda-putih.png" alt="" width="112" height="48"><div class="ar mrk">فوائد الدروس الإسلامي</div>${MEREK} · Kelas Online${wa}<br><a href="#cek">Cek keaslian sertifikat</a> · <a href="#masuk">Masuk</a></footer>`;
+ const beku=buka?`<div class="beku" id="beku"><div><b>${gratis?'Gratis':rupiah(k.biaya)}</b>Mulai ${tglP(k.mulai)} · sisa ${sisa} kursi</div><a class="btn b1" href="#daftar">Daftar</a></div>`:'';
+ const ke=S.admin?'admin':S.saya?'beranda':'masuk';
+ app.innerHTML=`<header class="top"><div class="w">${logo()}<a class="ms" href="#${ke}">${ke==='masuk'?'Masuk':ke==='admin'?'Panel admin':'Beranda'}</a></div></header><main>${hero+sehari+pilar+materi+jadwal+lul+testi+guru+faq+ajak}</main>${kaki+beku}`;
+ const bar=$('#beku'),at=$('#aksiAtas'),aj=$('#ajak');
+ if(bar&&at&&window.IntersectionObserver){const v={a:true,j:false};const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.target===at)v.a=e.isIntersecting||e.boundingClientRect.top>0;else v.j=e.isIntersecting});bar.classList.toggle('on',!v.a&&!v.j)});io.observe(at);io.observe(aj)}
+}
+function sertHtml(nama,kode,nilai,angkatan){return `<div class="sert"><img class="lg" src="/kelas/logo-fb.png" alt="${MEREK}"><div class="jd">Sertifikat Kelulusan</div><small>diberikan kepada</small><h3>${h(nama)}</h3><p>yang telah menyelesaikan kelas <b>${h(K().nama)}</b> (${h(angkatan)})<br>dengan nilai akhir <b>${h(nilai)}</b></p><div class="kd">Kode: ${h(kode)}<br>Cek keaslian: pindai QR</div><div class="qr">${qrSvg(urlCek(kode))}</div></div>`}
+
+/* ============ masuk & daftar ============ */
+function bingkai(isi){app.innerHTML=`<header class="top"><div class="w">${logo()}<a class="ms" href="#info">Info kelas</a></div></header><div class="masuk">${isi}</div>`}
+function fld(l,n,o={}){return `<div class="fl"><label for="f-${n}">${l}${o.w?' *':''}</label><input id="f-${n}" name="${n}" type="${o.t||'text'}" ${o.ac?`autocomplete="${o.ac}"`:''} ${o.m?`inputmode="${o.m}"`:''} placeholder="${o.ph||''}" value="${h(o.v||'')}" ${o.w?'required':''}>${o.hint?`<div class="hint">${o.hint}</div>`:''}</div>`}
+const form=f=>Object.fromEntries(new FormData(f));
+function masuk(){
+ if(S.user)return pergi(S.admin?'admin':'beranda');
+ bingkai(`<h2>Assalamu'alaikum</h2><p class="sub">Masuk untuk melanjutkan belajar.</p><form id="fm" class="kotak">${fld('Email','email',{t:'email',ac:'email',w:1})}${fld('Password','pw',{t:'password',ac:'current-password',w:1})}<button class="btn b2 blok">Masuk</button></form>
+ <p class="demo"><a href="#lupa">Lupa password?</a></p><div class="atau">belum punya akun?</div><a class="btn b1 blok" href="#daftar">Daftar kelas</a>
+ <p class="demo">Sudah punya akun website halaqah? Masuk dengan email dan password yang sama.</p><p class="demo"><a href="#cek">Cek keaslian sertifikat</a></p>`);
+ $('#fm').onsubmit=async e=>{e.preventDefault();const x=form(e.target);
+  await kunci(e.target.querySelector('button'),async()=>{const {error}=await sb.auth.signInWithPassword({email:x.email.trim(),password:x.pw});if(error)throw error;await setelahMasuk();pergi(S.admin&&!S.saya?'admin':'beranda')}).catch(()=>{})};
+}
+function lupa(){
+ bingkai(`<h2>Lupa password</h2><p class="sub">Kami kirimkan tautan untuk membuat password baru ke email Anda.</p><form id="fl" class="kotak">${fld('Email','email',{t:'email',ac:'email',w:1})}<button class="btn b2 blok">Kirim tautan</button></form><p class="demo"><a href="#masuk">Kembali ke Masuk</a></p>`);
+ $('#fl').onsubmit=async e=>{e.preventDefault();const x=form(e.target);await kunci(e.target.querySelector('button'),async()=>{const {error}=await sb.auth.resetPasswordForEmail(x.email.trim(),{redirectTo:location.origin+location.pathname});if(error)throw error;toast('Tautan terkirim. Periksa email Anda.')}).catch(()=>{})};
+}
+function sandiBaru(){
+ bingkai(`<h2>Buat password baru</h2><form id="fs" class="kotak">${fld('Password baru (minimal 6 karakter)','pw',{t:'password',ac:'new-password',w:1})}<button class="btn b2 blok">Simpan</button></form>`);
+ $('#fs').onsubmit=async e=>{e.preventDefault();const x=form(e.target);if(x.pw.length<6)return toast('Password minimal 6 karakter.');
+  await kunci(e.target.querySelector('button'),async()=>{const {error}=await sb.auth.updateUser({password:x.pw});if(error)throw error;S.pulih=false;toast('Password tersimpan.');pergi('beranda')}).catch(()=>{})};
+}
+function isianPeserta(v={}){return `${fld('Nama lengkap','nama',{w:1,ac:'name',v:v.nama})}${fld('Nama untuk sertifikat','namaSert',{v:v.nama_sert,hint:'Tulis persis seperti yang ingin dicetak. Kosongkan bila sama dengan nama lengkap.'})}
+ <div class="fl"><label>Jenis kelamin *</label><div class="seg"><label><input type="radio" name="jk" value="L" required><span>Ikhwan</span></label><label><input type="radio" name="jk" value="P"><span>Akhawat</span></label></div></div>
+ ${fld('Nomor WhatsApp','wa',{w:1,m:'tel',ac:'tel',ph:'contoh: 0812 3456 7890',hint:'Dipakai admin untuk menghubungi Anda. Tidak ditampilkan di papan peringkat.'})}${fld('Kota','kota',{ph:'contoh: Bandung'})}`}
+const cekPeserta=x=>{if(!x.nama.trim())return 'Isi nama lengkap.';if(!x.jk)return 'Pilih ikhwan atau akhawat.';if(x.wa.replace(/\D/g,'').length<9)return 'Periksa lagi nomor WhatsApp.';return ''};
+const dataDaftar=x=>({nama:x.nama.trim(),nama_sert:(x.namaSert||'').trim(),jk:x.jk,wa:x.wa,kota:(x.kota||'').trim()});
+function daftar(){
+ const k=K();
+ if(S.user&&S.saya)return pergi('beranda');
+ if(!k.buka||(+k.kuota||0)<=S.status.terisi){toast('Pendaftaran sedang ditutup.');return pergi('info')}
+ if(S.user)return lengkapi();
+ bingkai(`<h2>Daftar kelas</h2><p class="sub">${h(k.nama)} · ${h(k.angkatan)} · ${+k.biaya>0?rupiah(k.biaya):'Gratis'}</p><form id="fd" class="kotak">${isianPeserta()}
+ ${fld('Email','email',{t:'email',ac:'email',w:1,hint:'Dipakai untuk masuk. Kami kirim tautan konfirmasi ke email ini.'})}
+ <p class="hint" style="margin:-4px 0 14px">Nama Anda tampil di papan peringkat angkatan.</p>
+ ${fld('Buat password (minimal 6 karakter)','pw',{t:'password',ac:'new-password',w:1})}${fld('Ulangi password','ul',{t:'password',ac:'new-password',w:1})}
+ <button class="btn b1 blok">Daftar</button></form><div class="atau">sudah punya akun?</div><a class="btn b3 blok" href="#masuk">Masuk</a>`);
+ $('#fd').onsubmit=async e=>{e.preventDefault();const x=form(e.target),g=cekPeserta(x);if(g)return toast(g);
+  if(x.pw.length<6)return toast('Password minimal 6 karakter.');if(x.pw!==x.ul)return toast('Ulangan password tidak sama.');
+  await kunci(e.target.querySelector('button'),async()=>{
+   const {data,error}=await sb.auth.signUp({email:x.email.trim(),password:x.pw,options:{data:{aplikasi:'kelas_online',ko:dataDaftar(x)},emailRedirectTo:location.origin+location.pathname}});
+   if(error)throw error;
+   if(data.user&&data.user.identities&&!data.user.identities.length)throw new Error('User already registered');
+   if(data.session){await setelahMasuk();toast('Alhamdulillah, pendaftaran berhasil.');return pergi('beranda')}
+   bingkai(`<div class="kotak"><h2>Satu langkah lagi</h2><p style="margin-top:10px">Kami mengirim tautan konfirmasi ke <b>${h(x.email)}</b>. Buka email itu dan klik tautannya. Setelah itu Anda langsung masuk ke kelas.</p><p class="hint" style="margin-top:10px">Tidak ada di kotak masuk? Periksa folder Spam atau Promosi.</p></div>`);
+  }).catch(()=>{})};
+}
+function lengkapi(){
+ bingkai(`<h2>Lengkapi pendaftaran</h2><p class="sub">Akun Anda sudah ada. Isi data berikut untuk ikut ${h(K().nama)}.</p><form id="fd" class="kotak">${isianPeserta()}<button class="btn b1 blok">Ikut kelas</button></form><p class="demo"><button class="btn b3 bk" id="kl">Keluar</button></p>`);
+ $('#kl').onclick=keluar;
+ $('#fd').onsubmit=async e=>{e.preventDefault();const x=form(e.target),g=cekPeserta(x);if(g)return toast(g);
+  await kunci(e.target.querySelector('button'),async()=>{const d=dataDaftar(x);await rpc('ko_daftar',d);await muatSaya();await muatMateri();toast('Alhamdulillah, Anda terdaftar.');pergi('beranda')}).catch(()=>{})};
+}
+async function keluar(){await sb.auth.signOut();S.user=null;S.saya=null;S.admin=false;await muatMateri();pergi('info')}
+async function setelahMasuk(){
+ const {data:{session}}=await sb.auth.getSession();S.user=session?session.user:null;S.saya=null;S.admin=false;
+ if(!S.user)return;
+ S.admin=await rpc('is_admin').catch(()=>false);
+ await muatSaya();
+ const ko=S.user.user_metadata&&S.user.user_metadata.ko;
+ if(!S.saya&&ko){try{await rpc('ko_daftar',ko);await muatSaya()}catch(e){toast(pesan(e))}}
+ await muatMateri();
+}
+
+/* ============ ruang belajar ============ */
+function kerangka(aktif,isi){
+ app.innerHTML=`<header class="apphd"><div class="in">${logo('#info')}${S.admin?'<a href="#admin" style="color:#fff;font-size:14px">Admin</a>':''}<button id="keluar">Keluar</button></div></header><main class="app">${isi}</main>
+ <nav class="nav" aria-label="Menu">${[['beranda','⌂','Beranda'],['kuis','⚡','Kuis'],['peringkat','★','Peringkat'],['profil','☺','Profil']].map(x=>`<a href="#${x[0]}" class="${aktif===x[0]?'on':''}"><span aria-hidden="true">${x[1]}</span>${x[2]}</a>`).join('')}</nav>`;
+ $('#keluar').onclick=keluar;
+}
+function wajibMasuk(){if(!S.user){pergi('masuk');return null}if(!S.saya){if(S.admin){pergi('admin');return null}lengkapi();return null}return S.saya}
+function beranda(){
+ const s=wajibMasuk();if(!s)return;const n=s.nilai,k=K(),p=s.peserta;
+ const kini=BAB.findIndex((_,i)=>!tesBab(i).length);
+ const semua=n.selesai>=BAB.length,ls=!!s.sertifikat;
+ const ujianKotak=ls?`<div class="kotak" style="border-color:var(--ok)"><b>Alhamdulillah, Anda lulus dengan nilai akhir ${n.akhir}.</b><p class="hint">Sertifikat dan ulasan ada di bawah.</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><a class="btn b2" href="#sertifikat">Lihat sertifikat</a><a class="btn b3" href="#ulasan">Tulis ulasan</a></div></div>`:
+  semua?(s.ujian.length>=2?`<div class="kotak"><b>Ujian akhir selesai</b><p class="hint">Nilai akhir ${n.akhir}, di bawah batas lulus ${h(k.batasLulus)}. Hubungi admin untuk langkah berikutnya.</p></div>`:
+  `<a class="unit on" href="#ujian"><em>✎</em><div><b>Ujian akhir</b><small>${s.ujian.length?'Nilai terbaik '+terbaik(s.ujian)+' · sisa '+(2-s.ujian.length)+' kesempatan':BAB.length+' soal acak dari semua bab · 2 kesempatan'}</small></div></a>`):
+  `<div class="unit lock"><em>✎</em><div><b>Ujian akhir</b><small>Terbuka setelah semua tes harian dikerjakan</small></div></div>`;
+ kerangka('beranda',`<section class="salam"><p>Assalamu'alaikum,</p><h2>${h(p.nama)}</h2><p>${h(k.nama)} · ${h(p.angkatan)}</p><div class="prog" role="progressbar" aria-valuenow="${n.selesai}" aria-valuemax="${BAB.length}"><i style="width:${n.selesai/BAB.length*100}%"></i></div><p style="margin-top:6px;font-size:13px">${n.selesai} dari ${BAB.length} bab selesai · rata-rata tes ${n.rata}</p></section>
+ ${kini>=0?`<a class="kotak" href="#bab-${kini+1}" style="display:block;text-decoration:none;border-color:var(--a);margin-bottom:8px"><span class="chip ak">Lanjutkan belajar</span><h3 style="margin-top:8px">Bab ${kini+1}: ${h(BAB[kini].j)}</h3>${BAB[kini].ar?`<div class="ar" style="font-size:20px;color:var(--mu);text-align:left">${h(BAB[kini].ar)}</div>`:''}</a>`:''}
+ <h3 class="h3">Materi</h3>${BAB.map((b,i)=>{const t=tesBab(i),nb=terbaik(t);return terbuka(i)?`<a class="unit ${nb!==null?'ok':i===kini?'on':''}" href="#bab-${i+1}"><em>${nb!==null?'✓':i+1}</em><div><b>${h(b.j)}</b><small>${nb!==null?'Nilai tes '+nb+' · '+t.length+'/'+k.kesempatan+' percobaan':'Belum dikerjakan'}</small></div></a>`:`<div class="unit lock"><em>${i+1}</em><div><b>${h(b.j)}</b><small>Terbuka setelah tes bab ${i} dikerjakan</small></div></div>`}).join('')}
+ <h3 class="h3">Penutup</h3>${ujianKotak}`);
+}
+function halBab(i){
+ const s=wajibMasuk();if(!s)return;const b=BAB[i];if(!b||!terbuka(i)){toast('Bab ini belum terbuka.');return pergi('beranda')}
+ const pk=tesBab(i),sisaK=K().kesempatan-pk.length;
+ kerangka('beranda',`<p style="margin:16px 0"><a href="#beranda">← Beranda</a></p><article class="materi"><span class="chip">Bab ${i+1} dari ${BAB.length}</span><h2 style="margin-top:8px">${h(b.j)}</h2>${b.ar?`<div class="ar j">${h(b.ar)}</div>`:''}
+ ${b.audio?`<div class="audio"><audio controls src="${h(b.audio)}" style="width:100%"></audio></div>`:''}${isiHtml(b.isi)}</article>
+ <div class="kotak" style="margin-top:20px"><b>Tes harian bab ${i+1}</b><p class="hint">${b.s.length} soal · ${pk.length?'nilai terbaik '+terbaik(pk)+' · ':''}sisa ${Math.max(0,sisaK)} dari ${h(K().kesempatan)} kesempatan</p>
+ <div style="margin-top:12px">${!b.s.length?'<span class="chip">Soal belum disiapkan</span>':sisaK>0?`<a class="btn b1" href="#tes-${i+1}">${pk.length?'Ulangi tes':'Mulai tes'}</a>`:'<span class="chip">Kesempatan habis</span>'}</div></div>`);
+}
+/* soal: [{q:[teks,opsi], ref:any}] ; kirim(jawaban[]) -> {nilai,benar,kunci[]} */
+function lembarSoal(judul,soal,kembali,kirim){
+ const urut=soal.map(s=>acak(s.q[1].map((o,j)=>j)));
+ kerangka('beranda',`<p style="margin:16px 0"><a href="${kembali}">← Kembali</a></p><h2 style="font-size:24px">${h(judul)}</h2><p class="hint" style="margin-bottom:16px">${soal.length} soal. Pilih satu jawaban untuk setiap soal.</p>
+ <form id="ft">${soal.map((s,n)=>`<fieldset class="soal kotak"><legend class="hint">Soal ${n+1}</legend><p>${s.q[0]}</p>${urut[n].map(j=>`<label class="opsi"><input type="radio" name="q${n}" value="${j}"><span>${arab(s.q[1][j])}</span></label>`).join('')}</fieldset>`).join('')}
+ <button class="btn b1 blok">Kirim jawaban</button></form>`);
+ $('#ft').onsubmit=async e=>{e.preventDefault();const x=form(e.target);if(Object.keys(x).length<soal.length)return toast('Masih ada soal yang belum dijawab.');
+  const jw=soal.map((_,n)=>+x['q'+n]);
+  let r;try{r=await kunci(e.target.querySelector('button'),()=>kirim(jw))}catch(er){return}
+  await muatSaya().catch(()=>{});window.scrollTo(0,0);
+  app.querySelector('main').innerHTML=`<div class="kotak" style="text-align:center;margin-top:20px"><p class="hint">Nilai Anda</p><div class="nilai">${r.nilai}</div><p style="margin-top:6px">${r.benar} dari ${soal.length} benar</p>${r.sertifikat?'<p style="margin-top:8px"><b>Alhamdulillah, Anda lulus.</b></p>':''}<div style="display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap">${r.sertifikat?'<a class="btn b1" href="#sertifikat">Lihat sertifikat</a>':''}<a class="btn b2" href="#beranda">Ke Beranda</a></div></div>
+  <h3 class="h3">Pembahasan</h3>${soal.map((s,n)=>`<div class="soal kotak"><p>${s.q[0]}</p>${urut[n].map(j=>`<div class="opsi ${j===r.kunci[n]?'benar':jw[n]===j?'salah':''}"><span>${arab(s.q[1][j])}${j===r.kunci[n]?' ✓':jw[n]===j?' (jawaban Anda)':''}</span></div>`).join('')}</div>`).join('')}`};
+}
+function tes(i){
+ const s=wajibMasuk();if(!s)return;const b=BAB[i];if(!b||!terbuka(i))return pergi('beranda');
+ if(!b.s.length){toast('Soal bab ini belum disiapkan admin.');return pergi('bab-'+(i+1))}
+ if(tesBab(i).length>=K().kesempatan){toast('Kesempatan tes bab ini sudah habis.');return pergi('bab-'+(i+1))}
+ lembarSoal('Tes harian · '+b.j,b.s.map(q=>({q})),'#bab-'+(i+1),jw=>rpc('ko_kirim_tes',{bab:i+1,jawaban:jw}));
+}
+function ujian(){
+ const s=wajibMasuk();if(!s)return;if(s.nilai.selesai<BAB.length||s.sertifikat)return pergi('beranda');
+ if(s.ujian.length>=2){toast('Kesempatan ujian sudah habis.');return pergi('beranda')}
+ const soal=acak(BAB.map((b,i)=>{const no=Math.floor(Math.random()*b.s.length);return {q:b.s[no],ref:[i+1,no+1]}}));
+ lembarSoal('Ujian akhir',soal,'#beranda',jw=>rpc('ko_kirim_ujian',{soal:soal.map(x=>x.ref),jawaban:jw}));
+}
+/* kuis berwaktu */
+let KZ=null;
+async function kuis(){
+ const s=wajibMasuk();if(!s)return;clearInterval(KZ&&KZ.t);
+ kerangka('kuis','<p style="padding:40px;text-align:center;color:var(--mu)">Memuat…</p>');
+ let kc={};try{kc=await rpc('ko_kunci_latihan')}catch(e){toast(pesan(e))}
+ const bank=BAB.flatMap((b,i)=>kc[String(i+1)]?b.s.map((q,n)=>({q,k:kc[String(i+1)][n]})):[]);
+ app.querySelector('main').innerHTML=`<div class="kuis" style="margin-top:18px"><h2 style="font-size:26px">Kuis latihan</h2><p style="font-weight:500;font-size:15px">${bank.length?'Soal acak dari bab yang tesnya sudah Anda kerjakan. Setiap soal 15 detik. Makin cepat menjawab, makin besar poinnya. Tidak memengaruhi nilai.':'Kuis terbuka setelah Anda mengerjakan tes harian bab 1.'}</p>${bank.length?'<button class="btn b1" id="mk">Mulai kuis</button>':'<a class="btn b1" href="#beranda">Ke Beranda</a>'}<p style="font-size:14px;font-weight:500;margin:14px 0 0">Poin terbaik Anda: ${s.kuis||0}</p></div>`;
+ if(bank.length)$('#mk').onclick=()=>{KZ={soal:acak(bank).slice(0,10),i:0,poin:0,benar:0};tanyaKuis()};
+}
+async function tanyaKuis(){
+ const q=KZ.soal[KZ.i],m=app.querySelector('main');if(!m)return;
+ if(!q){clearInterval(KZ.t);const lama=S.saya.kuis||0;let baru=lama;try{baru=await rpc('ko_kuis_simpan',{poin:KZ.poin});S.saya.kuis=baru}catch(e){toast(pesan(e))}
+  m.innerHTML=`<div class="kuis" style="margin-top:18px"><p>Selesai</p><div class="nilai" style="color:#E3C49E">${KZ.poin}</div><p style="font-size:15px">poin · ${KZ.benar} dari ${KZ.soal.length} benar${KZ.poin>lama?' · rekor baru!':''}</p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn b1" id="lg">Main lagi</button><a class="btn b3" style="color:#fff;border-color:rgba(255,255,255,.4)" href="#peringkat">Papan peringkat</a></div></div>`;
+  $('#lg').onclick=kuis;return}
+ const T=15000,t0=Date.now(),ur=acak(q.q[1].map((o,j)=>j));
+ m.innerHTML=`<div class="kuis" style="margin-top:18px"><div style="display:flex;justify-content:space-between;font-size:14px;font-weight:600"><span>Soal ${KZ.i+1}/${KZ.soal.length}</span><span>${KZ.poin} poin</span></div><div class="wk"><i id="wk" style="width:100%"></i></div><p>${q.q[0]}</p><div class="pg">${ur.map(j=>`<button data-j="${j}">${/[؀-ۿ]/.test(q.q[1][j])?`<span class="ar">${h(q.q[1][j])}</span>`:h(q.q[1][j])}</button>`).join('')}</div></div>`;
+ const jawab=j=>{clearInterval(KZ.t);m.querySelectorAll('.pg button').forEach(b=>{b.disabled=true;if(+b.dataset.j===q.k)b.classList.add('benar');else if(+b.dataset.j===j)b.classList.add('salah')});
+  if(j===q.k){KZ.benar++;KZ.poin+=Math.round(50+100*Math.max(0,1-(Date.now()-t0)/T))}KZ.i++;setTimeout(tanyaKuis,900)};
+ m.querySelectorAll('.pg button').forEach(b=>b.onclick=()=>jawab(+b.dataset.j));
+ KZ.t=setInterval(()=>{const r=1-(Date.now()-t0)/T,w=$('#wk');if(!w)return clearInterval(KZ.t);w.style.width=Math.max(0,r*100)+'%';if(r<=0)jawab(-1)},100);
+}
+let TABRK='nilai';
+async function peringkat(){
+ const s=wajibMasuk();if(!s)return;
+ kerangka('peringkat','<p style="padding:40px;text-align:center;color:var(--mu)">Memuat…</p>');
+ let d=[];try{d=await rpc('ko_peringkat')}catch(e){toast(pesan(e))}
+ const daftar=d.map(x=>({...x,v:TABRK==='nilai'?x.nilai:x.kuis})).sort((a,b)=>b.v-a.v);
+ app.querySelector('main').innerHTML=`<h2 style="font-size:24px;margin-top:18px">Papan peringkat</h2><p class="hint">${h(s.peserta.angkatan)} · ${s.peserta.jk==='L'?'Ikhwan':'Akhawat'}</p>
+ <div class="tab" role="tablist"><button class="${TABRK==='nilai'?'on':''}" data-t="nilai">Nilai</button><button class="${TABRK==='kuis'?'on':''}" data-t="kuis">Poin kuis</button></div>
+ <div class="kotak" style="padding:8px 12px">${daftar.map((x,i)=>`<div class="rk ${x.saya?'saya':''}"><em>${i+1}</em><div><b>${h(x.nama)}</b><div class="hint" style="margin:0">${x.kota?h(x.kota)+' · ':''}${x.selesai}/${BAB.length} bab</div></div><b class="n">${x.v}</b></div>`).join('')}</div>`;
+ app.querySelectorAll('.tab button').forEach(b=>b.onclick=()=>{TABRK=b.dataset.t;peringkat()});
+}
+function sertifikat(){
+ const s=wajibMasuk();if(!s)return;if(!s.sertifikat){toast('Sertifikat tersedia setelah lulus.');return pergi('beranda')}
+ kerangka('beranda',`<p style="margin:16px 0" class="np"><a href="#beranda">← Beranda</a></p>${sertHtml(s.peserta.nama_sert,s.sertifikat,s.nilai.akhir,s.peserta.angkatan)}
+ <div class="np" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><button class="btn b2" id="ct">Cetak atau simpan PDF</button><button class="btn b3" id="sl">Salin tautan cek</button></div><p class="hint np">Kode sertifikat: ${h(s.sertifikat)}</p>`);
+ $('#ct').onclick=()=>{try{window.print()}catch(e){toast('Cetak tidak tersedia di browser ini.')}};
+ $('#sl').onclick=()=>navigator.clipboard.writeText(urlCek(s.sertifikat)).then(()=>toast('Tautan disalin.'),()=>toast('Tidak bisa menyalin di sini.'));
+}
+function ulasan(){
+ const s=wajibMasuk();if(!s)return;if(!s.sertifikat)return pergi('beranda');const ada=s.ulasan||{rating:5,teks:''};
+ kerangka('beranda',`<p style="margin:16px 0"><a href="#beranda">← Beranda</a></p><h2 style="font-size:24px">Ulasan Anda</h2><p class="hint" style="margin-bottom:14px">Ulasan tampil di halaman info kelas setelah disetujui admin.</p>
+ <form id="fu" class="kotak"><div class="fl"><label>Penilaian</label><div class="seg">${[1,2,3,4,5].map(n=>`<label><input type="radio" name="r" value="${n}" ${ada.rating===n?'checked':''}><span>${n} ★</span></label>`).join('')}</div></div>
+ <div class="fl"><label for="tx">Kesan Anda</label><textarea id="tx" name="t" rows="4" maxlength="600" required>${h(ada.teks)}</textarea></div><button class="btn b1 blok">Kirim ulasan</button></form>`);
+ $('#fu').onsubmit=async e=>{e.preventDefault();const x=form(e.target);await kunci(e.target.querySelector('button'),async()=>{await rpc('ko_ulasan_kirim',{rating:+x.r,teks:x.t.trim()});await muatSaya();toast('Jazakumullahu khairan, ulasan terkirim.');pergi('beranda')}).catch(()=>{})};
+}
+function profil(){
+ const s=wajibMasuk();if(!s)return;const p=s.peserta;
+ kerangka('profil',`<h2 style="font-size:24px;margin:18px 0 12px">Profil</h2><form id="fp" class="kotak">${fld('Nama lengkap','nama',{v:p.nama,w:1})}${fld('Nama untuk sertifikat','namaSert',{v:p.nama_sert})}${fld('Nomor WhatsApp','wa',{v:p.wa,m:'tel',w:1})}${fld('Kota','kota',{v:p.kota})}<button class="btn b2 blok">Simpan</button></form>
+ <form id="fpw" class="kotak" style="margin-top:14px">${fld('Password baru','pw',{t:'password',ac:'new-password'})}<button class="btn b3 blok">Ganti password</button></form><p class="hint" style="margin-top:12px">Email: ${h(S.user.email)}</p>`);
+ $('#fp').onsubmit=async e=>{e.preventDefault();const x=form(e.target);await kunci(e.target.querySelector('button'),async()=>{await rpc('ko_profil_simpan',{nama:x.nama,nama_sert:x.namaSert,wa:x.wa,kota:x.kota});await muatSaya();toast('Profil tersimpan.')}).catch(()=>{})};
+ $('#fpw').onsubmit=async e=>{e.preventDefault();const x=form(e.target);if(x.pw.length<6)return toast('Password minimal 6 karakter.');await kunci(e.target.querySelector('button'),async()=>{const {error}=await sb.auth.updateUser({password:x.pw});if(error)throw error;e.target.reset();toast('Password diganti.')}).catch(()=>{})};
+}
+
+/* ============ cek sertifikat ============ */
+function cek(kode){
+ bingkai(`<h2>Cek keaslian sertifikat</h2><p class="sub">Masukkan kode yang tertera di sertifikat, atau pindai QR-nya.</p><form id="fc" class="kotak">${fld('Kode sertifikat','k',{v:kode,ph:'contoh: HB-NHW-AB12CD',w:1})}<button class="btn b2 blok">Cek</button></form><div id="hc" style="margin-top:16px"></div>`);
+ const run=async k=>{let r=null;try{r=await rpc('ko_cek_sertifikat',{kode:k})}catch(e){return toast(pesan(e))}
+  $('#hc').innerHTML=r?`<div class="kotak" style="border-color:var(--ok)"><span class="chip ok">Sertifikat asli</span><h3 style="margin-top:8px">${h(r.nama)}</h3><p>${h(r.kelas)} · ${h(r.angkatan)}<br>Nilai akhir ${h(r.nilai)}</p></div>`:`<div class="kotak"><span class="chip ak">Tidak ditemukan</span><p style="margin-top:8px">Kode ini tidak terdaftar. Periksa kembali penulisannya.</p></div>`};
+ $('#fc').onsubmit=e=>{e.preventDefault();run(form(e.target).k)};if(kode)run(kode);
+}
+
+/* ============ admin ============ */
+let TABAD='peserta';const ADBUKA=new Set();
+async function admin(){
+ if(!S.user)return pergi('masuk');if(!S.admin){toast('Halaman ini khusus admin.');return pergi('beranda')}
+ const k=K();
+ app.innerHTML=`<header class="apphd"><div class="in">${logo('#info')}${S.saya?'<a href="#beranda" style="color:#fff;font-size:14px">Beranda</a>':''}<button id="keluar">Keluar</button></div></header><main class="app"><h2 style="font-size:24px;margin:18px 0 6px">Panel admin kelas online</h2>
+ <div class="tab">${[['peserta','Peserta'],['materi','Materi'],['kelas','Kelas'],['ulasan','Ulasan']].map(t=>`<button data-t="${t[0]}" class="${TABAD===t[0]?'on':''}">${t[1]}</button>`).join('')}</div><div id="isi"><p class="hint">Memuat…</p></div></main>`;
+ $('#keluar').onclick=keluar;
+ app.querySelectorAll('.tab button').forEach(b=>b.onclick=()=>{TABAD=b.dataset.t;admin()});
+ const isi=$('#isi');
+ if(TABAD==='kelas'){
+  const F=(l,n,t='text')=>`<div class="fl"><label for="a-${n}">${l}</label><input id="a-${n}" name="${n}" type="${t}" value="${h(k[n])}"></div>`;
+  isi.innerHTML=`<form id="fk" class="kotak"><div class="fl"><label><input type="checkbox" name="buka" ${k.buka?'checked':''} style="width:auto;min-height:auto;margin-right:8px">Pendaftaran dibuka</label></div>
+  ${F('Nama kelas','nama')}${F('Judul Arab','judulArab')}${F('Tagline','tagline')}${F('Ringkasan','ringkasan')}${F('Biaya (0 = gratis)','biaya','number')}${F('Nama angkatan','angkatan')}<p class="hint" style="margin:-8px 0 14px">Mengganti nama angkatan membuka kuota baru. Peserta lama tetap di angkatannya.</p>${F('Kuota kursi','kuota','number')}
+  ${F('Pendaftaran sampai','tutupDaftar','date')}${F('Kelas dimulai','mulai','date')}${F('Masa belajar sampai','selesai','date')}${F('Masa toleransi sampai','toleransi','date')}${F('Jam rilis bab','jamRilis')}${F('Nilai minimal lulus','batasLulus','number')}${F('Kesempatan tes harian','kesempatan','number')}
+  ${F('Bab per pekan','babPerPekan','number')}${F('Nama pengajar','pengajar')}${F('Jabatan pengajar','jabatanPengajar')}${F('Bio pengajar','bioPengajar')}${F('Nomor WhatsApp admin','kontakWa')}
+  <button class="btn b2 blok">Simpan pengaturan</button></form>`;
+  $('#fk').onsubmit=async e=>{e.preventDefault();const x=form(e.target),d={};
+   ['nama','judulArab','tagline','ringkasan','angkatan','tutupDaftar','mulai','selesai','toleransi','jamRilis','pengajar','jabatanPengajar','bioPengajar','kontakWa'].forEach(n=>d[n]=(x[n]||'').trim());
+   ['biaya','kuota','batasLulus','kesempatan','babPerPekan'].forEach(n=>d[n]=Math.max(0,+x[n]||0));d.kesempatan=Math.max(1,d.kesempatan);d.buka=!!x.buka;
+   await kunci(e.target.querySelector('button'),async()=>{await rpc('ko_admin_atur',{data:d});await muatStatus();toast('Pengaturan tersimpan.')}).catch(()=>{})};
+  return;
+ }
+ if(TABAD==='materi'){
+  let M=[];try{M=await rpc('ko_admin_materi')}catch(e){isi.innerHTML=`<p>${h(pesan(e))}</p>`;return}
+  const AB='ABCDEFGH';
+  const formBab=(b,no)=>`<form class="kotak fb" data-no="${no||''}" style="margin-bottom:14px">${no?`<b>Bab ${no}</b>`:'<b>Tambah bab baru</b>'}
+   <div class="fl" style="margin-top:10px"><label>Judul bab</label><input name="judul" required value="${h(b.judul||'')}"></div>
+   <div class="fl"><label>Judul Arab (boleh kosong)</label><input name="judul_ar" dir="rtl" value="${h(b.judul_ar||'')}"></div>
+   <div class="fl"><label>Isi materi</label><textarea name="isi" rows="8">${h(b.isi||'')}</textarea><div class="hint">Satu paragraf per baris. Awali baris dengan tanda "- " untuk daftar. Baris berhuruf Arab tampil sebagai dalil.</div></div>
+   <div class="fl"><label>Tautan audio MP3 (boleh kosong)</label><input name="audio" type="url" value="${h(b.audio||'')}"></div>
+   <button class="btn b2 bk">Simpan bab</button></form>`;
+  const formSoal=(bab,q)=>`<form class="kotak fq" data-bab="${bab}" data-no="${q?q.no:''}" style="margin:0 0 10px;background:var(--bg2)">
+   <div class="fl"><label>${q?'Soal '+q.no:'Soal baru'}</label><textarea name="teks" rows="2" required>${h(q?q.teks:'')}</textarea></div>
+   ${[0,1,2,3].map(j=>`<div class="fl" style="display:flex;gap:8px;align-items:center;margin-bottom:8px"><label style="margin:0;display:flex;gap:6px;align-items:center;font-weight:600;flex:none"><input type="radio" name="kunci" value="${j}" style="width:auto;min-height:auto" ${q&&q.kunci===j?'checked':''} required>${AB[j]}</label><input name="p${j}" placeholder="Pilihan ${AB[j]}${j>1?' (boleh kosong)':''}" value="${h(q&&q.pilihan[j]||'')}"></div>`).join('')}
+   <p class="hint" style="margin-bottom:8px">Tandai huruf jawaban yang benar. Urutan pilihan diacak otomatis untuk peserta.</p>
+   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn b2 bk">${q?'Simpan soal':'Tambah soal'}</button>${q?`<button type="button" class="btn b3 bk" data-hapus-soal>Hapus soal</button>`:''}</div></form>`;
+  isi.innerHTML=`<p class="hint" style="margin-bottom:12px">${M.length} bab. Setiap bab perlu minimal satu soal agar peserta bisa lanjut ke bab berikutnya. Ujian akhir mengambil satu soal acak dari setiap bab.</p>
+   ${M.map(b=>`<details class="kotak" data-b="${b.no}" ${ADBUKA.has(b.no)?'open':''} style="margin-bottom:10px;padding:12px 16px"><summary>${b.no}. ${h(b.judul)} <span class="chip ${b.soal.length?'ok':'ak'}">${b.soal.length} soal</span></summary><div style="margin-top:12px">${formBab(b,b.no)}<b style="display:block;margin:6px 0 10px">Soal tes harian</b>${b.soal.map(q=>formSoal(b.no,q)).join('')}${formSoal(b.no,null)}
+    ${b.no===M.length?`<button class="btn b3 bk" data-hapus-bab="${b.no}">Hapus bab ini</button>`:''}</div></details>`).join('')}
+   ${formBab({},null)}`;
+  isi.querySelectorAll('details[data-b]').forEach(d=>d.ontoggle=()=>{d.open?ADBUKA.add(+d.dataset.b):ADBUKA.delete(+d.dataset.b)});
+  const ulang=async()=>{await muatStatus();if(S.saya)await muatMateri();admin()};
+  isi.querySelectorAll('form.fb').forEach(f=>f.onsubmit=async e=>{e.preventDefault();const x=form(f);await kunci(f.querySelector('button'),async()=>{await rpc('ko_admin_bab_simpan',{no:f.dataset.no?+f.dataset.no:null,judul:x.judul,judul_ar:x.judul_ar,isi:x.isi,audio:x.audio});toast('Bab tersimpan.');await ulang()}).catch(()=>{})});
+  isi.querySelectorAll('form.fq').forEach(f=>{f.onsubmit=async e=>{e.preventDefault();const x=form(f);
+    const pil=[0,1,2,3].map(j=>(x['p'+j]||'').trim());const k=+x.kunci;if(!pil[k])return toast('Pilihan yang ditandai benar masih kosong.');
+    const isiP=pil.filter(Boolean),kk=isiP.indexOf(pil[k]);
+    await kunci(f.querySelector('button'),async()=>{await rpc('ko_admin_soal_simpan',{bab:+f.dataset.bab,no:f.dataset.no?+f.dataset.no:null,teks:x.teks,pilihan:isiP,kunci:kk});toast('Soal tersimpan.');await ulang()}).catch(()=>{})};
+   const hs=f.querySelector('[data-hapus-soal]');if(hs)hs.onclick=async()=>{if(hs.dataset.yakin!=='1'){hs.dataset.yakin='1';hs.textContent='Klik sekali lagi untuk menghapus';return}
+    await kunci(hs,()=>rpc('ko_admin_soal_hapus',{bab:+f.dataset.bab,no:+f.dataset.no})).catch(()=>{});await ulang()}});
+  const hb=isi.querySelector('[data-hapus-bab]');if(hb)hb.onclick=async()=>{if(hb.dataset.yakin!=='1'){hb.dataset.yakin='1';hb.textContent='Klik sekali lagi: bab, soal, dan nilai tes bab ini ikut terhapus';return}
+   await kunci(hb,()=>rpc('ko_admin_bab_hapus',{no:+hb.dataset.hapusBab})).catch(()=>{});await ulang()};
+  return;
+ }
+ let ps=[];try{ps=await rpc('ko_admin_peserta')}catch(e){isi.innerHTML=`<p>${h(pesan(e))}</p>`;return}
+ if(TABAD==='peserta'){
+  isi.innerHTML=`<p class="hint" style="margin-bottom:10px">${ps.length} peserta · ${ps.filter(p=>p.sertifikat).length} lulus · ${S.status.terisi} di ${h(k.angkatan)} dari kuota ${h(k.kuota)}</p>${ps.length?`<div class="scroll"><table class="adm"><thead><tr><th>Nama</th><th>JK</th><th>Kontak</th><th>Bab</th><th>Nilai</th><th>Status</th></tr></thead><tbody>${ps.map(p=>`<tr><td><b>${h(p.nama)}</b><div class="hint" style="margin:0">${h(p.kota||'')} · ${h(p.angkatan)}</div></td><td>${h(p.jk)}</td><td><a href="https://wa.me/${h(String(p.wa).replace(/^0/,'62'))}" target="_blank" rel="noopener">${h(p.wa)}</a><div class="hint" style="margin:0">${h(p.email||'')}</div></td><td>${p.nilai.selesai}/${BAB.length}</td><td>${p.nilai.akhir}</td><td>${p.sertifikat?'<span class="chip ok">Lulus</span>':'<span class="chip">Belajar</span>'}</td></tr>`).join('')}</tbody></table></div>
+  <form id="fr" class="kotak" style="margin-top:18px"><b>Beri kesempatan ulang tes</b><p class="hint" style="margin-bottom:10px">Menghapus semua percobaan tes satu bab untuk satu peserta.</p><div class="fl"><label for="r-p">Peserta</label><select id="r-p" name="p">${ps.map(p=>`<option value="${h(p.id)}">${h(p.nama)}</option>`).join('')}</select></div><div class="fl"><label for="r-b">Bab</label><select id="r-b" name="b">${BAB.map((b,i)=>`<option value="${i+1}">${i+1}. ${h(b.j)}</option>`).join('')}</select></div><button class="btn b3 blok">Hapus percobaan tes</button></form>`:'<p class="hint">Belum ada peserta.</p>'}`;
+  const fr=$('#fr');if(fr)fr.onsubmit=async e=>{e.preventDefault();const x=form(fr);const b=fr.querySelector('button');if(b.dataset.yakin!=='1'){b.dataset.yakin='1';b.textContent='Klik sekali lagi untuk menghapus';return}
+   await kunci(b,async()=>{await rpc('ko_admin_reset_tes',{peserta:x.p,bab:+x.b});toast('Percobaan tes dihapus.')}).catch(()=>{});b.dataset.yakin='';b.textContent='Hapus percobaan tes'};
+ }else{
+  const ul=ps.filter(p=>p.ulasan);
+  isi.innerHTML=ul.length?ul.map(p=>`<div class="kotak" style="margin-bottom:10px"><b>${h(p.nama)}</b> <span class="bt">${'★'.repeat(+p.ulasan.rating)}</span><p style="margin:6px 0 10px">${h(p.ulasan.teks)}</p><button class="btn ${p.ulasan.tampil?'b3':'b1'} bk" data-ul="${h(p.id)}" data-v="${p.ulasan.tampil?0:1}">${p.ulasan.tampil?'Sembunyikan dari landing':'Tampilkan di landing'}</button></div>`).join(''):'<p class="hint">Belum ada ulasan. Ulasan muncul setelah peserta lulus dan menulis kesan.</p>';
+  isi.querySelectorAll('[data-ul]').forEach(b=>b.onclick=async()=>{await kunci(b,()=>rpc('ko_admin_ulasan',{peserta:b.dataset.ul,tampil:b.dataset.v==='1'})).catch(()=>{});await muatStatus();admin()});
+ }
+}
+
+/* ============ rute ============ */
+function rute(){
+ clearInterval(KZ&&KZ.t);window.scrollTo(0,0);
+ if(S.pulih)return sandiBaru();
+ const r=location.hash.slice(1)||'info',[a,b]=r.split('-');
+ const peta={info:landing,masuk,daftar,lupa,beranda,kuis,peringkat,sertifikat,ulasan,profil,ujian,admin,cek:()=>cek('')};
+ if(a==='bab')return halBab(+b-1);if(a==='tes')return tes(+b-1);
+ (peta[a]||landing)();
+}
+(async()=>{
+ memuat();
+ const galatUrl=new URLSearchParams(location.hash.slice(1)).get('error_description');
+ const pulih=location.hash.includes('type=recovery');
+ sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY'){S.pulih=true}});
+ try{await muatStatus();await setelahMasuk()}catch(e){app.innerHTML=`<p style="padding:40px;text-align:center">Gagal memuat: ${h(pesan(e))}</p>`;return}
+ if(pulih)S.pulih=true;
+ if(galatUrl)toast('Tautan tidak berlaku lagi. Silakan coba masuk atau minta tautan baru.');
+ if(location.hash.includes('access_token')||galatUrl)history.replaceState(null,'',location.pathname+location.search+(S.pulih?'':S.user?'#beranda':'#masuk'));
+ const q=new URLSearchParams(location.search);
+ if(q.has('kode')&&!location.hash)cek(q.get('kode'));else rute();
+ window.addEventListener('hashchange',rute);
+})();
+
+}
+</script>
+</body>
+</html>

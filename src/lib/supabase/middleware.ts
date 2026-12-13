@@ -1,7 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-const RUTE_PUBLIK = ["/masuk", "/daftar", "/lupa-sandi", "/auth"];
+const RUTE_PUBLIK = ["/masuk", "/daftar", "/lupa-sandi", "/auth", "/kelas"];
 
 export async function perbaruiSesi(request: NextRequest) {
   let response = NextResponse.next({ request });
