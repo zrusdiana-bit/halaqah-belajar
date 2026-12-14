@@ -12,10 +12,10 @@ describe("kelas claude", () => {
     delete process.env.KELAS_MODEL;
   });
 
-  it("model bawaan Opus 5.5 dan bisa diganti lewat KELAS_MODEL", () => {
-    expect(modelKelas()).toBe("claude-opus-5-5");
-    process.env.KELAS_MODEL = " claude-haiku-5-5 ";
+  it("model bawaan Haiku 5.5 dan bisa diganti lewat KELAS_MODEL", () => {
     expect(modelKelas()).toBe("claude-haiku-5-5");
+    process.env.KELAS_MODEL = " claude-opus-5-5 ";
+    expect(modelKelas()).toBe("claude-opus-5-5");
   });
 
   it("fallback hanya untuk model yang mendukung", () => {

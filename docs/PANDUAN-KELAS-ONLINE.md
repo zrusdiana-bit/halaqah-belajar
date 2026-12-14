@@ -35,7 +35,7 @@ Koreksi otomatis butuh dua kunci rahasia. Keduanya **hanya** diisi di Vercel, ja
 | --- | --- |
 | `ANTHROPIC_API_KEY` | kunci Claude API dari langkah 1 |
 | `SUPABASE_SERVICE_ROLE_KEY` | kunci service role dari langkah 2 |
-| `KELAS_MODEL` (boleh tidak diisi) | model Claude: `claude-opus-5-5` (bawaan), `claude-sonnet-5-5`, atau `claude-haiku-5-5` |
+| `KELAS_MODEL` (boleh tidak diisi) | model Claude: `claude-haiku-5-5` (bawaan, paling hemat), `claude-sonnet-5-5`, atau `claude-opus-5-5` |
 
 4. Buka tab **Deployments**, klik titik tiga pada deployment teratas, lalu **Redeploy** agar kunci terbaca.
 
@@ -74,8 +74,8 @@ Perkiraan untuk 100 murid aktif yang masing-masing mengerjakan 20 sesi per bulan
 
 | Model | Perkiraan per bulan |
 | --- | --- |
-| Opus 5.5 (bawaan) | sekitar Rp1,5 juta |
+| Opus 5.5 | sekitar Rp1,5 juta |
 | Sonnet 5.5 | sekitar Rp700 ribu |
-| Haiku 5.5 | sekitar Rp40 ribu |
+| Haiku 5.5 (bawaan) | sekitar Rp40 ribu |
 
 Biaya nyata bisa dipantau di **console.anthropic.com → Usage**, dan batas belanja bulanan bisa diatur di **Limits**.

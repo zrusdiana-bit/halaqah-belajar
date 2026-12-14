@@ -4,7 +4,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { z } from "zod";
 
-export const MODEL_BAWAAN = "claude-opus-5-5";
+export const MODEL_BAWAAN = "claude-haiku-5-5";
 
 export function modelKelas(): string {
   return process.env.KELAS_MODEL?.trim() || MODEL_BAWAAN;
