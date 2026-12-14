@@ -8,7 +8,7 @@ Isinya:
 - **Sesi pelajaran** berisi PDF materi dan/atau tautan kajian YouTube, ditambah ringkasan.
 - **Soal refleksi** setiap sesi. Soal dibuat oleh Claude dari materi, diperiksa admin, lalu diterbitkan.
 - **Koreksi otomatis** oleh Claude: nilai per soal, komentar, dan nilai sesi langsung masuk ke **rapor** murid.
-- **Ta'awun** biaya operasional dengan target per bulan (bawaan Rp500.000). Begitu target bulan berjalan terpenuhi, nomor rekening disembunyikan dan konfirmasi ditutup sampai bulan berikutnya.
+- **Ta'awun** biaya operasional: halaman depan menampilkan nomor rekening dan tombol WhatsApp admin yang bertugas. Jika kebutuhan bulan ini sudah terpenuhi, admin cukup mencentang satu pilihan agar rekening disembunyikan.
 
 ## Langkah 1: Jalankan SQL
 
@@ -48,7 +48,7 @@ Di Supabase, buka **Authentication → URL Configuration**. Di **Redirect URLs**
 ## Langkah 4: Siapkan materi
 
 1. Buka `alamat-website-anda/kelas`, klik **Masuk** dengan akun admin website halaqah.
-2. Tab **Ta'awun**: isi bank, nomor rekening, atas nama, dan target per bulan, lalu **Simpan**.
+2. Tab **Ta'awun**: isi bank, nomor rekening, atas nama, dan nomor WhatsApp admin ta'awun, lalu **Simpan**.
 3. Tab **Materi**: buka mata pelajaran, isi **Tambah sesi**, lalu di sesi tersebut:
    - isi tautan YouTube dan/atau unggah PDF (maksimal 20 MB);
    - tulis **ringkasan materi**. Ini wajib untuk sesi video, karena Claude bisa membaca PDF tetapi tidak bisa menonton YouTube;
@@ -65,7 +65,7 @@ Di Supabase, buka **Authentication → URL Configuration**. Di **Redirect URLs**
 - **Koreksi:** setelah murid mengirim jawaban, server mengirim soal, panduan, ringkasan materi, dan jawaban ke Claude. Nilai tiap soal 0 sampai 100, nilai sesi adalah rata-ratanya. Jawaban yang sudah dinilai tidak bisa diubah.
 - **Jika koreksi gagal** (misalnya saldo Claude habis), jawaban tetap tersimpan dengan status "gagal". Murid bisa menekan **Koreksi sekarang**, dan admin bisa memakai tab **Koreksi** untuk mengoreksi ulang atau menghapus jawaban agar murid mengerjakan ulang.
 - **Rapor:** rata-rata nilai per mata pelajaran. Murid bisa mencetak atau menyimpan rapor sebagai PDF. Admin melihat rapor semua murid di tab **Rapor** dan bisa mengunduh CSV.
-- **Ta'awun:** pengunjung mengirim konfirmasi transfer; admin menandai **Diterima** setelah mencocokkan mutasi, atau mencatat langsung. Hanya yang diterima yang dihitung. Penghitungan bulan memakai WIB.
+- **Ta'awun:** pengunjung melihat rekening lalu mengabari admin lewat WhatsApp (pesan pembuka sudah terisi). Bila kebutuhan bulan ini terpenuhi, centang **Kebutuhan bulan ini sudah terpenuhi** di tab Ta'awun; hapus centangnya di awal bulan berikutnya.
 - **Data lama:** tabel bab, tes, ujian, dan sertifikat dari versi pertama tetap ada di database tetapi tidak dipakai lagi oleh halaman kelas.
 
 ## Perkiraan biaya Claude

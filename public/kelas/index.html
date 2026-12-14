@@ -105,7 +105,7 @@ details{border-top:1px solid var(--ln);padding:14px 0}details:last-child{border-
 .tw .tw-bar,.tw-bar{height:14px;background:var(--bg2);border:1px solid var(--ln);border-radius:99px;overflow:hidden;margin-top:22px}.tw-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--a),#C99B68);border-radius:99px}
 .tw-ang{margin-top:8px;color:var(--mu)}.tw-ang b{color:var(--ink);font-size:18px}
 .tw-g{display:grid;gap:16px;margin-top:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:start}
-.tw-ok{margin-top:20px;border-color:var(--ok)}.tw-ok p{color:var(--mu);margin-top:6px}
+#taawun{scroll-margin-top:62px}.tw-ok{border-color:var(--ok)}.tw-ok p{color:var(--mu);margin-top:6px}
 .rek{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:12px 0 0}.rek dt{color:var(--mu);font-size:14px}.rek dd{margin:0;font-weight:700;display:flex;gap:8px;align-items:center;flex-wrap:wrap}#norek{font-size:19px;letter-spacing:.03em}
 .vid{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;margin:14px 0}.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .soal textarea{margin-top:4px}.jwb{background:var(--bg2);border-radius:10px;padding:10px 12px;white-space:pre-wrap;font-size:15px}.fb{margin-top:10px;font-size:15px}
@@ -194,25 +194,18 @@ function landing(){
  if(bar&&at&&window.IntersectionObserver){const v={a:true,j:false};const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.target===at)v.a=e.isIntersecting||e.boundingClientRect.top>0;else v.j=e.isIntersecting});bar.classList.toggle('on',!v.a&&!v.j)});io.observe(at);io.observe(aj)}
  if(location.hash==='#taawun'){const t=$('#taawun');if(t)t.scrollIntoView()}
 }
-/* ta'awun: progres bulan ini, rekening, dan konfirmasi transfer */
+/* ta'awun: informasi rekening dan WhatsApp admin */
+const keWa=n=>String(n||'').replace(/\D/g,'').replace(/^0/,'62');
 function taawunHtml(T){
- const tg=+T.target||0,ms=+T.terkumpul||0,pr=tg?Math.min(100,Math.round(ms/tg*100)):0,r=T.rekening||{};
- const adaRek=r&&r.nomor;
- const isi=T.terpenuhi?`<div class="kotak tw-ok"><b>Alhamdulillah, kebutuhan ${h(bulanIni(T.bulan))} sudah terpenuhi.</b><p>Ta'awun ditutup sampai bulan berikutnya. Jazakumullahu khairan kepada semua yang telah membantu.</p></div>`:
-  `<div class="tw-g"><div class="kotak"><b>Rekening ta'awun</b>${adaRek?`<dl class="rek"><dt>Bank</dt><dd>${h(r.bank)}</dd><dt>Nomor</dt><dd><span id="norek">${h(r.nomor)}</span> <button class="btn b3 bk" id="salinRek" type="button">Salin</button></dd><dt>Atas nama</dt><dd>${h(r.atasNama)}</dd></dl>`:'<p class="hint">Nomor rekening segera diumumkan admin.</p>'}</div>
-  <form class="kotak" id="ftw"><b>Sudah transfer? Konfirmasi di sini</b><p class="hint" style="margin-bottom:10px">Admin mencocokkan dengan mutasi rekening, lalu jumlahnya masuk ke progres.</p>
-  <div class="fl"><label for="tw-n">Nama (boleh "Hamba Allah")</label><input id="tw-n" name="nama" required maxlength="100"></div>
-  <div class="fl"><label for="tw-r">Nominal (Rp)</label><input id="tw-r" name="nominal" inputmode="numeric" required placeholder="contoh: 50000"></div>
-  <div class="fl"><label for="tw-c">Catatan (bank pengirim, jam transfer)</label><input id="tw-c" name="catatan" maxlength="300"></div>
-  <button class="btn b1 blok">Kirim konfirmasi</button></form></div>`;
- return `<section class="sek tw" id="taawun"><div class="w"><div class="lab">Ta'awun</div><h2>Bantu biaya operasional website</h2><p class="sub">Website ini memakai layanan server dan AI untuk mengoreksi jawaban murid. Kebutuhannya ${rupiah(tg)} setiap bulan. Begitu terpenuhi, ta'awun ditutup sampai bulan berikutnya.</p>
- <div class="tw-bar" role="progressbar" aria-label="Ta'awun ${h(bulanIni(T.bulan))}" aria-valuenow="${ms}" aria-valuemin="0" aria-valuemax="${tg}"><i style="width:${pr}%"></i></div>
- <p class="tw-ang"><b>${rupiah(ms)}</b> terkumpul dari ${rupiah(tg)} · ${h(bulanIni(T.bulan))} · ${pr}%</p>${isi}</div></section>`;
+ const k=K(),r=T.rekening||{},wa=k.waTaawun||k.kontakWa,tutup=!!k.taawunTutup||!r.nomor;
+ const pesanWa=encodeURIComponent("Assalamu'alaikum, saya ingin berta'awun untuk biaya operasional "+k.nama+'.');
+ return `<section class="sek tw" id="taawun"><div class="w"><div class="lab">Ta'awun</div><h2>Bantu biaya operasional website</h2><p class="sub">Website ini memakai layanan server dan AI untuk mengoreksi jawaban murid, dengan kebutuhan sekitar ${rupiah(+k.targetTaawun||500000)} setiap bulan. Bagi yang ingin berta'awun, silakan transfer ke rekening berikut dan kabari admin.</p>
+ <div class="tw-g">${tutup?`<div class="kotak tw-ok"><b>${k.taawunTutup?'Alhamdulillah, kebutuhan bulan ini sudah terpenuhi.':'Nomor rekening segera diumumkan.'}</b><p>${k.taawunTutup?'Ta\'awun dibuka lagi bulan depan, insya Allah. Jazakumullahu khairan kepada semua yang telah membantu.':'Silakan hubungi admin untuk informasi ta\'awun.'}</p></div>`:
+ `<div class="kotak"><b>Rekening ta'awun</b><dl class="rek"><dt>Bank</dt><dd>${h(r.bank)}</dd><dt>Nomor</dt><dd><span id="norek">${h(r.nomor)}</span> <button class="btn b3 bk" id="salinRek" type="button">Salin</button></dd><dt>Atas nama</dt><dd>${h(r.atasNama)}</dd></dl></div>`}
+ ${wa?`<div class="kotak"><b>Konfirmasi ke admin</b><p class="hint" style="margin:6px 0 12px">Setelah transfer, kabari admin yang bertugas lewat WhatsApp.</p><a class="btn b1 blok" href="https://wa.me/${h(keWa(wa))}?text=${pesanWa}" target="_blank" rel="noopener">Chat admin di WhatsApp (${h(wa)})</a></div>`:''}</div></div></section>`;
 }
 function pasangTaawun(){
  const s=$('#salinRek');if(s)s.onclick=()=>navigator.clipboard.writeText($('#norek').textContent.replace(/\D/g,'')).then(()=>toast('Nomor rekening disalin.'),()=>toast('Tidak bisa menyalin di sini.'));
- const f=$('#ftw');if(f)f.onsubmit=async e=>{e.preventDefault();const x=form(f);const n=+String(x.nominal).replace(/\D/g,'');if(n<1000)return toast('Nominal minimal Rp1.000.');
-  await kunci(f.querySelector('button'),async()=>{await rpc('ko_taawun_konfirmasi',{nama:x.nama.trim(),nominal:n,catatan:x.catatan||''});f.reset();toast('Jazakumullahu khairan. Konfirmasi diterima dan akan dicek admin.')}).catch(()=>{})};
 }
 
 /* ============ masuk & daftar ============ */
@@ -445,17 +438,14 @@ async function adRapor(isi){
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+t],{type:'text/csv'}));a.download='rapor-kelas-online.csv';a.click()};
 }
 async function adTaawun(isi){
- const T=await rpc('ko_admin_taawun'),st=T.status,r=T.rekening||{};
- const daftar=T.daftar||[];
- isi.innerHTML=`<div class="kotak" style="margin-bottom:14px"><b>${h(bulanIni(st.bulan))}: ${rupiah(st.terkumpul)} dari ${rupiah(st.target)}</b><div class="tw-bar" style="margin:10px 0"><i style="width:${st.target?Math.min(100,st.terkumpul/st.target*100):0}%"></i></div><p class="hint">${st.terpenuhi?'Target terpenuhi: rekening disembunyikan dan konfirmasi ditutup sampai bulan depan.':'Ta\'awun terbuka. Hanya konfirmasi yang ditandai "Diterima" yang dihitung.'}</p></div>
- <form id="frek" class="kotak" style="margin-bottom:14px"><b>Rekening dan target</b><div class="fl" style="margin-top:8px"><label for="rk-b">Bank</label><input id="rk-b" name="bank" value="${h(r.bank)}" placeholder="contoh: BSI"></div><div class="fl"><label for="rk-n">Nomor rekening</label><input id="rk-n" name="nomor" value="${h(r.nomor)}" inputmode="numeric"></div><div class="fl"><label for="rk-a">Atas nama</label><input id="rk-a" name="atasNama" value="${h(r.atasNama)}"></div>
- <div class="fl"><label for="rk-t">Target per bulan (Rp)</label><input id="rk-t" name="target" type="number" min="0" step="1000" value="${+st.target}"></div><button class="btn b2 bk">Simpan</button></form>
- <b>Konfirmasi transfer (3 bulan terakhir)</b>
- ${daftar.length?daftar.map(t=>`<div class="kotak" style="margin:8px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div style="flex:1"><b>${h(t.nama)}</b> · ${rupiah(t.nominal)}<div class="hint" style="margin:0">${h(bulanIni(t.bulan))}${t.catatan?' · '+h(t.catatan):''}</div></div><span class="chip ${t.status==='diterima'?'ok':t.status==='ditolak'?'':'ak'}">${h(t.status)}</span>${t.status!=='diterima'?`<button class="btn b2 bk" data-t="${t.id}" data-s="diterima">Diterima</button>`:''}${t.status!=='ditolak'?`<button class="btn b3 bk" data-t="${t.id}" data-s="ditolak">Tolak</button>`:''}</div>`).join(''):'<p class="hint">Belum ada konfirmasi.</p>'}
- <form id="fcat" class="kotak" style="margin-top:14px"><b>Catat langsung dari mutasi rekening</b><div class="fl" style="margin-top:8px"><label for="ct-n">Nama</label><input id="ct-n" name="nama" required value="Hamba Allah"></div><div class="fl"><label for="ct-r">Nominal (Rp)</label><input id="ct-r" name="nominal" type="number" min="1000" required></div><div class="fl"><label for="ct-c">Catatan</label><input id="ct-c" name="catatan"></div><button class="btn b3 bk">Catat sebagai diterima</button></form>`;
- $('#frek').onsubmit=async e=>{e.preventDefault();const x=form(e.target);await kunci(e.target.querySelector('button'),async()=>{await rpc('ko_admin_atur',{data:{rekening:{bank:x.bank.trim(),nomor:x.nomor.trim(),atasNama:x.atasNama.trim()},targetTaawun:Math.max(0,+x.target||0)}});await muatStatus();toast('Tersimpan.');admin()}).catch(()=>{})};
- isi.querySelectorAll('[data-t]').forEach(b=>b.onclick=async()=>{await kunci(b,()=>rpc('ko_admin_taawun_tandai',{id:b.dataset.t,status:b.dataset.s})).catch(()=>{});await muatStatus();admin()});
- $('#fcat').onsubmit=async e=>{e.preventDefault();const x=form(e.target);await kunci(e.target.querySelector('button'),async()=>{await rpc('ko_admin_taawun_catat',{nama:x.nama,nominal:+x.nominal,catatan:x.catatan||''});await muatStatus();toast('Tercatat.');admin()}).catch(()=>{})};
+ const T=await rpc('ko_admin_taawun'),r=T.rekening||{},k=K();
+ isi.innerHTML=`<form id="frek" class="kotak"><b>Informasi ta'awun di halaman depan</b>
+ <div class="fl" style="margin-top:10px"><label for="rk-b">Bank</label><input id="rk-b" name="bank" value="${h(r.bank)}" placeholder="contoh: BSI"></div><div class="fl"><label for="rk-n">Nomor rekening</label><input id="rk-n" name="nomor" value="${h(r.nomor)}" inputmode="numeric"></div><div class="fl"><label for="rk-a">Atas nama</label><input id="rk-a" name="atasNama" value="${h(r.atasNama)}"></div>
+ <div class="fl"><label for="rk-w">Nomor WhatsApp admin ta'awun</label><input id="rk-w" name="wa" value="${h(k.waTaawun||'')}" inputmode="tel" placeholder="contoh: 0812 3456 7890"><div class="hint">Kosongkan bila sama dengan nomor WhatsApp admin di tab Kelas.</div></div>
+ <div class="fl"><label for="rk-t">Kebutuhan per bulan (Rp)</label><input id="rk-t" name="target" type="number" min="0" step="1000" value="${+k.targetTaawun||500000}"></div>
+ <div class="fl"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="tutup" ${k.taawunTutup?'checked':''} style="width:auto;min-height:auto">Kebutuhan bulan ini sudah terpenuhi (sembunyikan rekening)</label><div class="hint">Hapus centang di awal bulan berikutnya agar rekening tampil lagi.</div></div>
+ <button class="btn b2 blok">Simpan</button></form>`;
+ $('#frek').onsubmit=async e=>{e.preventDefault();const x=form(e.target);await kunci(e.target.querySelector('button'),async()=>{await rpc('ko_admin_atur',{data:{rekening:{bank:x.bank.trim(),nomor:x.nomor.trim(),atasNama:x.atasNama.trim()},waTaawun:(x.wa||'').trim(),targetTaawun:Math.max(0,+x.target||0),taawunTutup:!!x.tutup}});await muatStatus();toast('Tersimpan.')}).catch(()=>{})};
 }
 async function adKelas(isi){
  const k=K();
