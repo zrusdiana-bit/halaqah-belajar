@@ -135,7 +135,7 @@ async function rpc(f,a){const {data,error}=await sb.rpc(f,a||{});if(error)throw 
 async function muatStatus(){S.status=await rpc('ko_status');return S.status}
 async function muatSaya(){S.saya=S.user?await rpc('ko_saya'):null;S.belajar=null;return S.saya}
 async function muatBelajar(){S.belajar=await rpc('ko_belajar');return S.belajar}
-/* panggil layanan Claude di server dengan token pengguna */
+/* panggil layanan AI di server dengan token pengguna */
 async function api(jalur,isi){
  const {data:{session}}=await sb.auth.getSession();if(!session)throw new Error('Silakan masuk lagi.');
  const r=await fetch('/kelas/api/'+jalur,{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+session.access_token},body:JSON.stringify(isi)});
@@ -367,7 +367,7 @@ function editorSoal(sesi,soal,kunciSoal){
  return `<div class="es" data-sesi="${sesi}">${soal.map((q,i)=>`<div class="kotak es-q" style="background:var(--bg2);margin-bottom:8px;padding:12px"><div class="fl"><label>Soal ${i+1}</label><textarea name="p" rows="2" ${kunciSoal?'disabled':''}>${h(q.pertanyaan)}</textarea></div><div class="fl" style="margin:0"><label>Panduan koreksi (tidak terlihat murid)</label><textarea name="g" rows="2" ${kunciSoal?'disabled':''}>${h(q.panduan)}</textarea></div>${kunciSoal?'':'<button type="button" class="btn b3 bk" data-buang style="margin-top:8px">Buang soal ini</button>'}</div>`).join('')}
  ${kunciSoal?'<p class="hint">Soal terkunci karena sudah ada murid yang menjawab.</p>':`<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button type="button" class="btn b3 bk" data-tambah>Tambah soal manual</button>
  <span style="display:inline-flex;gap:6px;align-items:center"><label for="j-${sesi}" class="hint" style="margin:0">Jumlah</label><select id="j-${sesi}" data-jumlah style="width:auto;min-height:36px;padding:4px 8px">${[2,3,4,5].map(n=>`<option ${n===3?'selected':''}>${n}</option>`).join('')}</select></span>
- <button type="button" class="btn b1 bk" data-claude>✦ Buat soal dengan Claude</button><button type="button" class="btn b2 bk" data-simpan-soal>Simpan soal</button></div>`}</div>`;
+ <button type="button" class="btn b1 bk" data-claude>✦ Buat soal dengan AI</button><button type="button" class="btn b2 bk" data-simpan-soal>Simpan soal</button></div>`}</div>`;
 }
 const bacaEditor=el=>[...el.querySelectorAll('.es-q')].map(q=>({pertanyaan:q.querySelector('[name=p]').value.trim(),panduan:q.querySelector('[name=g]').value.trim()}));
 async function adKurikulum(isi){
@@ -377,12 +377,12 @@ async function adKurikulum(isi){
   <div class="fl"><label>Judul sesi</label><input name="judul" required value="${h(x.judul)}"></div>
   <div class="fl"><label>Urutan</label><input name="urutan" type="number" value="${+x.urutan}" style="max-width:120px"></div>
   <div class="fl"><label>Tautan kajian YouTube (boleh kosong)</label><input name="youtube" type="url" placeholder="https://www.youtube.com/watch?v=…" value="${h(x.youtube)}"></div>
-  <div class="fl"><label>Materi PDF (maks. 20 MB)</label>${x.pdf?`<div class="hint" style="margin:0 0 6px">Terpasang: ${h(x.pdf.split('/').pop())} <button type="button" class="btn b3 bk" data-lihat-pdf="${h(x.pdf)}">Lihat</button> <button type="button" class="btn b3 bk" data-lepas-pdf>Lepas PDF</button></div>`:''}<input name="berkas" type="file" accept="application/pdf"><input type="hidden" name="pdf" value="${h(x.pdf)}"></div>
-  <div class="fl"><label>Ringkasan materi</label><textarea name="ringkasan" rows="5">${h(x.ringkasan)}</textarea><div class="hint">Wajib diisi untuk sesi video: Claude membaca PDF, tetapi tidak bisa menonton YouTube. Ringkasan juga tampil untuk murid.</div></div>
+  <div class="fl"><label>Materi PDF (maks. 14 MB)</label>${x.pdf?`<div class="hint" style="margin:0 0 6px">Terpasang: ${h(x.pdf.split('/').pop())} <button type="button" class="btn b3 bk" data-lihat-pdf="${h(x.pdf)}">Lihat</button> <button type="button" class="btn b3 bk" data-lepas-pdf>Lepas PDF</button></div>`:''}<input name="berkas" type="file" accept="application/pdf"><input type="hidden" name="pdf" value="${h(x.pdf)}"></div>
+  <div class="fl"><label>Ringkasan materi</label><textarea name="ringkasan" rows="5">${h(x.ringkasan)}</textarea><div class="hint">Wajib diisi untuk sesi video: AI membaca PDF, tetapi tidak bisa menonton YouTube. Ringkasan juga tampil untuk murid.</div></div>
   <div class="fl"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="terbit" ${x.terbit?'checked':''} style="width:auto;min-height:auto">Terbitkan untuk murid</label></div>
   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn b2 bk">Simpan sesi</button><button type="button" class="btn b3 bk" data-hapus-sesi>Hapus sesi</button></div></form>
   <b style="display:block;margin:16px 0 8px">Soal refleksi</b>${editorSoal(x.id,soal,x.jawaban>0)}</details>`};
- isi.innerHTML=`<p class="hint" style="margin-bottom:12px">Alur: tambah sesi → isi PDF atau YouTube dan ringkasan → klik <b>Buat soal dengan Claude</b> → periksa dan sunting → <b>Simpan soal</b> → centang <b>Terbitkan</b>.</p>
+ isi.innerHTML=`<p class="hint" style="margin-bottom:12px">Alur: tambah sesi → isi PDF atau YouTube dan ringkasan → klik <b>Buat soal dengan AI</b> → periksa dan sunting → <b>Simpan soal</b> → centang <b>Terbitkan</b>.</p>
  ${M.map(m=>`<details class="kotak" data-m="${m.id}" ${ADBUKA.has(m.id)?'open':''} style="margin-bottom:10px;padding:12px 16px"><summary><b>${h(m.nama)}</b> <span class="chip">${m.sesi.length} sesi</span></summary><div style="margin-top:12px">
   ${m.sesi.map(x=>formSesi(m,x)).join('')}
   <form class="kotak fsb" data-mapel="${m.id}" style="background:var(--bg2);margin:10px 0"><b>Tambah sesi</b><div class="fl" style="margin-top:8px"><label>Judul sesi baru</label><input name="judul" required placeholder="contoh: Sesi 1 · Makna tauhid"></div><button class="btn b1 bk">Tambah sesi</button></form>
@@ -398,7 +398,7 @@ async function adKurikulum(isi){
  isi.querySelectorAll('form.fs').forEach(f=>{
   const simpan=async(x,pdf)=>rpc('ko_admin_sesi_simpan',{id:f.dataset.id,mapel:f.dataset.mapel,urutan:+x.urutan||0,judul:x.judul,youtube:(x.youtube||'').trim(),pdf,ringkasan:x.ringkasan||'',terbit:!!x.terbit});
   f.onsubmit=async e=>{e.preventDefault();const x=form(f);let pdf=x.pdf||'';const b=f.querySelector('[name=berkas]').files[0];
-   if(b&&b.type!=='application/pdf')return toast('Berkas harus PDF.');if(b&&b.size>20*1024*1024)return toast('PDF maksimal 20 MB.');
+   if(b&&b.type!=='application/pdf')return toast('Berkas harus PDF.');if(b&&b.size>14*1024*1024)return toast('PDF maksimal 14 MB.');
    await kunci(f.querySelector('button:not([type])'),async()=>{
     if(b){const nama=b.name.replace(/[^\w.-]+/g,'_').slice(-80)||'materi.pdf',jalur=f.dataset.id+'/'+Date.now()+'-'+nama;
      const {error}=await sb.storage.from('kelas').upload(jalur,b,{contentType:'application/pdf'});if(error)throw error;
@@ -414,7 +414,7 @@ async function adKurikulum(isi){
    const tb=el.querySelector('[data-tambah]');if(!tb)return;
    tb.onclick=()=>gambar([...bacaEditor(el),{pertanyaan:'',panduan:''}]);
    el.querySelectorAll('[data-buang]').forEach((b,i)=>b.onclick=()=>{const s=bacaEditor(el);s.splice(i,1);gambar(s)});
-   el.querySelector('[data-claude]').onclick=async e=>{const b=e.currentTarget,n=+el.querySelector('[data-jumlah]').value;const t=b.textContent;b.disabled=true;b.textContent='Claude sedang membaca materi…';
+   el.querySelector('[data-claude]').onclick=async e=>{const b=e.currentTarget,n=+el.querySelector('[data-jumlah]').value;const t=b.textContent;b.disabled=true;b.textContent='AI sedang membaca materi…';
     try{const r=await api('soal',{sesi:sid,jumlah:n});gambar(r.soal);toast('Draf soal siap. Periksa, sunting bila perlu, lalu klik Simpan soal.')}catch(er){toast(pesan(er));b.disabled=false;b.textContent=t}};
    el.querySelector('[data-simpan-soal]').onclick=async e=>{const b=e.currentTarget,s=bacaEditor(el).filter(q=>q.pertanyaan);if(!s.length)return toast('Isi minimal satu soal.');
     await kunci(b,async()=>{await rpc('ko_admin_refleksi_simpan',{sesi:sid,soal:s});delete DRAF[sid];toast('Soal tersimpan. Centang Terbitkan lalu Simpan sesi agar murid bisa mengerjakan.');ulang()}).catch(()=>{})};
@@ -423,7 +423,7 @@ async function adKurikulum(isi){
 async function adJawaban(isi){
  const [g,w]=await Promise.all([rpc('ko_admin_jawaban',{status:'gagal'}),rpc('ko_admin_jawaban',{status:'menunggu'})]);
  const baris=d=>`<div class="kotak" style="margin-bottom:8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div style="flex:1"><b>${h(d.nama)}</b><div class="hint" style="margin:0">${h(d.mapel)} · ${h(d.sesi)}</div></div><span class="chip ${d.status==='gagal'?'ak':''}">${d.status==='gagal'?'Gagal dikoreksi':'Menunggu'}</span><button class="btn b2 bk" data-ulang="${d.id}">Koreksi ulang</button><button class="btn b3 bk" data-hapus="${d.id}">Hapus jawaban</button></div>`;
- isi.innerHTML=`<p class="hint" style="margin-bottom:12px">Jawaban yang belum berhasil dikoreksi otomatis. "Koreksi ulang" memanggil Claude lagi. "Hapus jawaban" membuat murid bisa mengerjakan ulang sesi itu.</p>${[...g,...w].map(baris).join('')||'<div class="kotak"><p>Alhamdulillah, semua jawaban sudah dikoreksi.</p></div>'}`;
+ isi.innerHTML=`<p class="hint" style="margin-bottom:12px">Jawaban yang belum berhasil dikoreksi otomatis. "Koreksi ulang" memanggil AI lagi. "Hapus jawaban" membuat murid bisa mengerjakan ulang sesi itu.</p>${[...g,...w].map(baris).join('')||'<div class="kotak"><p>Alhamdulillah, semua jawaban sudah dikoreksi.</p></div>'}`;
  isi.querySelectorAll('[data-ulang]').forEach(b=>b.onclick=async()=>{await kunci(b,()=>api('koreksi',{id:b.dataset.ulang,ulang:true})).then(r=>toast('Terkoreksi, nilai '+r.nilai+'.'),()=>{});admin()});
  isi.querySelectorAll('[data-hapus]').forEach(b=>b.onclick=async()=>{if(!yakin(b,'Klik lagi untuk menghapus'))return;await kunci(b,()=>rpc('ko_admin_jawaban_reset',{id:b.dataset.hapus})).catch(()=>{});admin()});
 }

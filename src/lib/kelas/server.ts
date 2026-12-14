@@ -1,6 +1,6 @@
 // Bantuan untuk route handler kelas online: klien Supabase atas nama pengguna dan atas nama server.
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import { GalatKelas } from "./claude";
+import { GalatKelas } from "./ai";
 
 const opsi = { auth: { persistSession: false, autoRefreshToken: false } };
 
@@ -26,9 +26,9 @@ const STATUS: Record<string, number> = {
   BUKAN_ADMIN: 403,
   TIDAK_DITEMUKAN: 404,
   PERMINTAAN_SALAH: 400,
-  CLAUDE_BELUM_DIATUR: 503,
+  AI_BELUM_DIATUR: 503,
   SERVER_BELUM_DIATUR: 503,
-  CLAUDE_SIBUK: 429,
+  AI_SIBUK: 429,
 };
 
 export function balasGalat(e: unknown): Response {

@@ -1,6 +1,6 @@
-// Koreksi jawaban refleksi dengan Claude lalu simpan nilainya ke rapor.
+// Koreksi jawaban refleksi dengan AI lalu simpan nilainya ke rapor.
 // Dipanggil oleh murid sesudah mengirim jawaban, atau oleh admin untuk mengoreksi ulang.
-import { GalatKelas, koreksi } from "@/lib/kelas/claude";
+import { GalatKelas, koreksi } from "@/lib/kelas/ai";
 import { balasGalat, cekDb, klienPengguna, klienServer } from "@/lib/kelas/server";
 
 export const runtime = "nodejs";

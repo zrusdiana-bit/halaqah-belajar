@@ -364,7 +364,7 @@ update public.ko_pengaturan set data = data || $json${
   "tagline": "Belajar aqidah, adab, tafsir, tajwid, dan fiqh dari materi kajian. Setiap sesi ditutup soal refleksi yang langsung dikoreksi, dan nilainya masuk ke rapor.",
   "targetTaawun": 500000,
   "rekening": {"bank": "", "nomor": "", "atasNama": ""},
-  "faq": [["Apakah kelas ini gratis?", "Ya, kelas ini gratis dan semua mata pelajaran terbuka untuk setiap murid yang terdaftar."], ["Bagaimana soal refleksi dinilai?", "Jawaban dikoreksi otomatis oleh Claude (AI) berdasarkan poin-poin materi yang disiapkan pengajar, lalu nilainya masuk ke rapor. Pengajar tetap bisa memeriksa dan mengoreksi ulang."], ["Apakah harus mengikuti urutan?", "Tidak. Murid boleh memilih mata pelajaran dan sesi mana saja."], ["Untuk apa ta'awun?", "Ta'awun dipakai untuk biaya operasional website, termasuk layanan AI untuk koreksi soal. Begitu kebutuhan bulan berjalan terpenuhi, ta'awun ditutup sampai bulan berikutnya."]]
+  "faq": [["Apakah kelas ini gratis?", "Ya, kelas ini gratis dan semua mata pelajaran terbuka untuk setiap murid yang terdaftar."], ["Bagaimana soal refleksi dinilai?", "Jawaban dikoreksi otomatis oleh AI berdasarkan poin-poin materi yang disiapkan pengajar, lalu nilainya masuk ke rapor. Pengajar tetap bisa memeriksa dan mengoreksi ulang."], ["Apakah harus mengikuti urutan?", "Tidak. Murid boleh memilih mata pelajaran dan sesi mana saja."], ["Untuk apa ta'awun?", "Ta'awun dipakai untuk biaya operasional website, termasuk layanan AI untuk koreksi soal. Begitu kebutuhan bulan berjalan terpenuhi, ta'awun ditutup sampai bulan berikutnya."]]
 }$json$::jsonb where id = 1;
 
 insert into public.ko_mapel (nama, urutan) values

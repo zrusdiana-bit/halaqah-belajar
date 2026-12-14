@@ -1,6 +1,6 @@
-// Admin: buat draf soal refleksi untuk satu sesi dengan Claude. Draf dikembalikan ke halaman admin
+// Admin: buat draf soal refleksi untuk satu sesi dengan AI. Draf dikembalikan ke halaman admin
 // untuk diperiksa dan disunting sebelum disimpan lewat ko_admin_refleksi_simpan.
-import { buatSoal, GalatKelas } from "@/lib/kelas/claude";
+import { buatSoal, GalatKelas } from "@/lib/kelas/ai";
 import { balasGalat, cekDb, klienPengguna } from "@/lib/kelas/server";
 
 export const runtime = "nodejs";
@@ -30,7 +30,7 @@ export async function POST(req: Request) {
       pdf = Buffer.from(await data.arrayBuffer());
     }
     if (!pdf && !sesi.ringkasan.trim()) {
-      throw new GalatKelas("PERMINTAAN_SALAH", "Unggah PDF atau tulis ringkasan materi dulu. Claude tidak bisa menonton video YouTube.");
+      throw new GalatKelas("PERMINTAAN_SALAH", "Unggah PDF atau tulis ringkasan materi dulu. AI tidak bisa menonton video YouTube.");
     }
     const soal = await buatSoal({ mapel, judul: sesi.judul, ringkasan: sesi.ringkasan }, jumlah, pdf);
     return Response.json({ soal });
