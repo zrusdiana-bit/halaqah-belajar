@@ -14,8 +14,7 @@ select uji.cek('akun kelas online tidak membuat profil halaqah',
 -- pengunjung
 set role anon;
 select set_config('request.jwt.claims', '', true);
-select uji.cek('pengunjung melihat info kelas dan silabus', (ko_status() -> 'atur' ->> 'kode') = 'ADB' and (ko_status() ->> 'bab')::int = 4
-  and (ko_status() -> 'silabus' -> 0 ->> 'judul') = 'Ikhlas dalam menuntut ilmu' and not (ko_status() -> 'silabus' -> 0 ? 'isi'));
+select uji.cek('pengunjung melihat info kelas', (ko_status() -> 'atur' ->> 'kode') = 'ADB' and jsonb_array_length(ko_status() -> 'mapel') = 9);
 select uji.harus_gagal('pengunjung tidak bisa membaca kunci', $q$select * from ko_kunci$q$, 'permission denied');
 select uji.harus_gagal('pengunjung tidak bisa membaca materi', $q$select ko_materi()$q$, 'permission denied');
 select uji.harus_gagal('pengunjung tidak bisa mengirim tes', $q$select ko_kirim_tes(1, array[0,1,2])$q$, 'permission denied');
@@ -26,10 +25,10 @@ set role authenticated;
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000c1"}', true);
 select uji.harus_gagal('belum terdaftar ditolak', $q$select ko_kirim_tes(1, array[0,1,2])$q$, 'BELUM_TERDAFTAR');
 select uji.harus_gagal('belum terdaftar tidak bisa membaca materi', $q$select ko_materi()$q$, 'BELUM_TERDAFTAR');
-select ko_daftar('Abdullah', '', 'L', '+62 812-3456-7890', 'Bandung');
+select ko_daftar('Abdullah', '', 'L', '+62 812-3456-7890', 'Bandung', 'Masjid Al-Ikhlas');
 select uji.cek('terdaftar, nama sertifikat terisi, WA dirapikan',
   (select nama_sert = 'Abdullah' and wa = '6281234567890' from ko_peserta));
-select ko_daftar('Lain', '', 'L', '0812', 'X');
+select ko_daftar('Lain', '', 'L', '0812', 'X', '');
 select uji.cek('daftar dua kali tidak menggandakan', uji.jumlah('select * from ko_peserta') = 1);
 select uji.cek('materi peserta memuat soal tanpa kunci', jsonb_array_length(ko_materi()) = 4
   and jsonb_array_length(ko_materi() -> 0 -> 'soal') = 3 and not (ko_materi() -> 0 -> 'soal' -> 0 ? 'kunci')
@@ -61,7 +60,7 @@ reset role;
 -- peserta C2 tidak bisa melihat data C1
 set role authenticated;
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000c2"}', true);
-select ko_daftar('Bilal', 'Bilal bin Rabah', 'L', '081100000000', 'Depok');
+select ko_daftar('Bilal', 'Bilal bin Rabah', 'L', '081100000000', 'Depok', 'Lainnya');
 select uji.cek('C2 hanya melihat dirinya', uji.jumlah('select * from ko_peserta') = 1 and uji.jumlah('select * from ko_tes') = 0);
 select uji.cek('peringkat memuat teman seangkatan', uji.jumlah('select * from ko_peringkat()') = 2
   and (select nilai from ko_peringkat() where nama = 'Abdullah') = 100);
@@ -86,7 +85,7 @@ select uji.cek('nomor soal digeser setelah hapus', (select array_agg(teks order 
   and (select array_agg(no order by no) from ko_kunci_uji where bab = 5) = array[1, 2]::smallint[]);
 select uji.harus_gagal('hanya bab terakhir yang bisa dihapus', $q$select ko_admin_bab_hapus(2)$q$, 'HANYA_BAB_TERAKHIR');
 select ko_admin_bab_hapus(5);
-select uji.cek('bab terakhir terhapus beserta soalnya', (ko_status() ->> 'bab')::int = 4 and uji.jumlah('select * from ko_kunci_uji where bab = 5') = 0);
+select uji.cek('bab terakhir terhapus beserta soalnya', jsonb_array_length(ko_admin_materi()) = 4 and uji.jumlah('select * from ko_kunci_uji where bab = 5') = 0);
 select ko_admin_bab_simpan(5, 'Tanpa soal', '', '', '');
 reset role;
 set role authenticated;
@@ -98,7 +97,7 @@ select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000
 select ko_admin_bab_hapus(5);
 select ko_admin_ulasan('00000000-0000-0000-0000-0000000000c1', true);
 select ko_admin_atur('{"buka":false}');
-select uji.cek('pengaturan lain tetap utuh', (ko_status() -> 'atur' ->> 'nama') = 'Adab Menuntut Ilmu' and (ko_status() -> 'atur' ->> 'buka') = 'false');
+select uji.cek('pengaturan lain tetap utuh', (ko_status() -> 'atur' ->> 'nama') = 'Kelas Online Fawaid Ad-Durus Al-Islami' and (ko_status() -> 'atur' ->> 'buka') = 'false');
 reset role;
 
 set role anon;

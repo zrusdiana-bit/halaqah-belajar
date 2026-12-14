@@ -25,7 +25,7 @@ alter default privileges in schema public revoke execute on functions from publi
 
 -- Alat bantu uji
 create schema if not exists uji;
-grant usage on schema uji to anon, authenticated;
+grant usage on schema uji to anon, authenticated, service_role;
 create or replace function uji.cek(nama text, kondisi boolean) returns void language plpgsql as $$
 begin
   if kondisi is distinct from true then raise exception 'GAGAL: %', nama; end if;
@@ -44,4 +44,4 @@ end $$;
 create or replace function uji.jumlah(perintah text) returns bigint language plpgsql as $$
 declare n bigint;
 begin execute 'select count(*) from (' || perintah || ') x' into n; return n; end $$;
-grant execute on all functions in schema uji to anon, authenticated;
+grant execute on all functions in schema uji to anon, authenticated, service_role;
