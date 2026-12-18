@@ -1,55 +1,73 @@
 # Panduan memasang Kelas Online
 
-Kelas online menumpang pada website halaqah yang sudah berjalan. Database (Supabase) dan alamat webnya (Vercel) sama. Kelas online memakai logo dan warna Fawaid Ad-Durus Al-Islami. Setelah terpasang, kelas online bisa dibuka di **alamat-website-Anda/kelas**, misalnya `https://halaqah-belajar.vercel.app/kelas`.
+Kelas online menumpang pada website halaqah yang sudah berjalan. Database (Supabase) dan alamat webnya (Vercel) sama. Kelas online memakai logo dan warna Fawaid Ad-Durus Al-Islami dan bisa dibuka di **alamat-website-Anda/kelas**, misalnya `https://halaqah-belajar.vercel.app/kelas`.
 
-Pemasangan cukup sekali dan butuh sekitar 10 menit.
+Isinya:
 
-## Langkah 1: Jalankan SQL kelas online
+- **9 mata pelajaran** (Aqidah, Ushul Tsalatsah, Kitab Tauhid, Manhaj, Adab Penuntut Ilmu, Adab Harian Muslim, Tafsir, Tajwid, Fiqh). Semua murid yang terdaftar boleh mempelajari semuanya. Asal jamaah masjid hanya dicatat saat pendaftaran.
+- **Sesi pelajaran** berisi PDF materi dan/atau tautan kajian YouTube, ditambah ringkasan.
+- **Soal refleksi** setiap sesi. Soal dibuat oleh AI (Gemini) dari materi, diperiksa admin, lalu diterbitkan.
+- **Koreksi otomatis** oleh AI: nilai per soal, komentar, dan nilai sesi langsung masuk ke **rapor** murid.
+- **Ta'awun** biaya operasional: halaman depan menampilkan nomor rekening dan tombol WhatsApp admin yang bertugas. Jika kebutuhan bulan ini sudah terpenuhi, admin cukup mencentang satu pilihan agar rekening disembunyikan.
+
+## Langkah 1: Jalankan SQL
 
 1. Buka **supabase.com**, lalu masuk ke proyek website halaqah.
-2. Di menu kiri, klik **SQL Editor**, lalu klik **New query**.
-3. Jalankan dua file berikut **berurutan**, masing-masing satu kali. Caranya: salin seluruh isi file, tempel di SQL Editor, lalu klik **Run**.
-   - `supabase/migrations/20261213000010_kelas_online.sql` (di Project Files: `pasang-kelas-online.sql`)
-   - `supabase/migrations/20261213000011_kelas_materi.sql` (di Project Files: `pasang-kelas-online-2-materi.sql`)
-4. Pastikan setiap kali muncul tulisan **Success. No rows returned**.
+2. Klik **SQL Editor**, lalu **New query**.
+3. Jalankan file berikut **berurutan**, masing-masing satu kali (salin seluruh isi, tempel, klik **Run**). File yang sudah pernah dijalankan dilewati saja.
+   - `supabase/migrations/20261213000010_kelas_online.sql` (Project Files: `pasang-kelas-online.sql`), sudah dijalankan
+   - `supabase/migrations/20261213000011_kelas_materi.sql` (Project Files: `pasang-kelas-online-2-materi.sql`), sudah dijalankan
+   - `supabase/migrations/20261214000012_kelas_mapel.sql` (Project Files: `pasang-kelas-online-3-mapel.sql`)
+   - `supabase/migrations/20261214000013_kelas_penyimpanan.sql` (Project Files: `pasang-kelas-online-4-penyimpanan.sql`)
+4. Pastikan setiap kali muncul **Success. No rows returned**.
 
-Jika file pertama sudah pernah dijalankan, cukup jalankan file kedua. Jangan jalankan ulang `pasang-sekaligus.sql`, karena tabel halaqah sudah ada.
+## Langkah 2: Isi kunci di Vercel
 
-## Langkah 2: Izinkan alamat /kelas untuk tautan email
+Pembuatan dan koreksi soal memakai **Google Gemini**, yang punya kuota gratis tanpa kartu kredit. Kunci hanya diisi di Vercel, jangan dikirim lewat chat atau disimpan di GitHub.
 
-Tautan konfirmasi pendaftaran dan tautan lupa password harus kembali ke halaman kelas.
+1. **Kunci Gemini.** Buka **aistudio.google.com**, masuk dengan akun Google, klik **Get API key** → **Create API key**, lalu salin kuncinya (diawali `AIza`).
+2. **Kunci service role Supabase.** Di Supabase buka **Project Settings → API Keys**, salin kunci **service_role** (atau *secret key*).
+3. Buka `https://vercel.com/zrusdiana95/halaqah-belajar/settings/environment-variables` dan tambahkan:
 
-1. Di Supabase, buka **Authentication → URL Configuration**.
-2. Di bagian **Redirect URLs**, pastikan sudah ada `https://alamat-website-anda/**`. Tanda `**` sudah mencakup `/kelas`. Jika belum ada, klik **Add URL** dan tambahkan.
+| Key | Value |
+| --- | --- |
+| `GEMINI_API_KEY` | kunci Gemini dari langkah 1 |
+| `SUPABASE_SERVICE_ROLE_KEY` | kunci service role dari langkah 2 |
+| `KELAS_MODEL` (boleh tidak diisi) | model Gemini lain, misalnya `gemini-2.5-flash`. Bawaan: `gemini-flash-latest` |
 
-## Langkah 3: Tayangkan
+4. Buka tab **Deployments**, klik **⋯** pada baris teratas, lalu **Redeploy**.
 
-Begitu perubahan ini digabung (merge) ke cabang `main` di GitHub, Vercel otomatis menayangkan versi baru dalam 2 sampai 3 menit. Pengaturan Supabase di Vercel tidak perlu diubah, karena halaman kelas mengambilnya sendiri dari website.
+Catatan versi gratis Gemini: ada batas jumlah permintaan per menit dan per hari. Bila kuota habis, jawaban murid tetap tersimpan dengan status "gagal" dan bisa dikoreksi ulang dari tab **Koreksi** setelah kuota pulih. Data yang dikirim lewat versi gratis dapat dipakai Google untuk meningkatkan layanannya.
 
-## Langkah 4: Coba
+Bila kelak ingin memakai Claude, isi `ANTHROPIC_API_KEY` dan hapus `GEMINI_API_KEY`. Model bawaan Claude adalah `claude-haiku-5-5`.
 
-1. Buka `alamat-website-anda/kelas`. Halaman info kelas akan tampil.
-2. Klik **Masuk** dan gunakan akun admin website halaqah Anda. Panel **admin kelas online** akan terbuka.
-3. Di tab **Kelas**, ubah nama kelas, nama pengajar, tanggal angkatan, kuota, dan nomor WhatsApp admin, lalu klik **Simpan pengaturan**.
-4. Di tab **Materi**, ganti contoh materi "Adab Menuntut Ilmu" dengan materi Ustadz sendiri.
-5. Coba daftar dengan email lain untuk melihat alur peserta.
+## Langkah 3: Izinkan alamat /kelas untuk tautan email
 
-## Cara kerja singkat
+Di Supabase, buka **Authentication → URL Configuration**. Di **Redirect URLs**, pastikan sudah ada `https://alamat-website-anda/**`.
 
-- **Akun:** peserta mendaftar dengan email dan password, lalu mengonfirmasi lewat email. Murid halaqah yang sudah punya akun bisa langsung masuk dengan akun yang sama dan melengkapi data kelas.
+## Langkah 4: Siapkan materi
+
+1. Buka `alamat-website-anda/kelas`, klik **Masuk** dengan akun admin website halaqah.
+2. Tab **Ta'awun**: isi bank, nomor rekening, atas nama, dan nomor WhatsApp admin ta'awun, lalu **Simpan**.
+3. Tab **Materi**: buka mata pelajaran, isi **Tambah sesi**, lalu di sesi tersebut:
+   - isi tautan YouTube dan/atau unggah PDF (maksimal 14 MB);
+   - tulis **ringkasan materi**. Ini wajib untuk sesi video, karena AI bisa membaca PDF tetapi tidak bisa menonton YouTube;
+   - klik **Simpan sesi**;
+   - pilih jumlah soal, klik **✦ Buat soal dengan AI**, periksa dan sunting soal serta panduan koreksinya, lalu klik **Simpan soal**;
+   - centang **Terbitkan untuk murid**, lalu **Simpan sesi**.
+4. Coba daftar dengan email lain untuk melihat alur murid.
+
+## Cara kerja
+
+- **Akun:** murid mendaftar dengan email dan password lalu mengonfirmasi lewat email. Formulir pendaftaran menanyakan asal jamaah masjid (diambil dari data masjid di website halaqah, ditambah pilihan "Lainnya"). Data ini hanya untuk mengetahui dari mana murid tahu kelas ini.
 - **Admin:** siapa pun yang berperan admin di website halaqah otomatis menjadi admin kelas online.
-- **Penilaian:** kunci jawaban disimpan di database dan nilai dihitung di server, jadi peserta tidak bisa melihat kunci sebelum menjawab.
-- **Nilai akhir:** 70% rata-rata tes harian ditambah 30% ujian akhir. Jika nilai akhir mencapai batas lulus, sertifikat dengan kode unik terbit otomatis.
-- **Cek sertifikat:** siapa saja bisa membuka `alamat-website-anda/kelas?kode=KODE` tanpa login. Alamat ini juga tersimpan di QR pada sertifikat.
-- **Angkatan baru:** ganti **Nama angkatan** di panel admin. Kuota kursi dihitung ulang untuk angkatan baru, sedangkan peserta lama tetap di angkatannya.
-- **Data terpisah:** semua tabel kelas online berawalan `ko_`, dan pendaftar kelas online tidak muncul sebagai murid halaqah.
+- **Soal dan panduan:** panduan koreksi (poin jawaban yang diharapkan) tidak pernah dikirim ke browser murid. Soal tidak bisa diganti setelah ada murid yang menjawab.
+- **Koreksi:** setelah murid mengirim jawaban, server mengirim soal, panduan, ringkasan materi, dan jawaban ke AI. Nilai tiap soal 0 sampai 100, nilai sesi adalah rata-ratanya. Jawaban yang sudah dinilai tidak bisa diubah.
+- **Jika koreksi gagal** (misalnya kuota gratis Gemini habis), jawaban tetap tersimpan dengan status "gagal". Murid bisa menekan **Koreksi sekarang**, dan admin bisa memakai tab **Koreksi** untuk mengoreksi ulang atau menghapus jawaban agar murid mengerjakan ulang.
+- **Rapor:** rata-rata nilai per mata pelajaran. Murid bisa mencetak atau menyimpan rapor sebagai PDF. Admin melihat rapor semua murid di tab **Rapor** dan bisa mengunduh CSV.
+- **Ta'awun:** pengunjung melihat rekening lalu mengabari admin lewat WhatsApp (pesan pembuka sudah terisi). Bila kebutuhan bulan ini terpenuhi, centang **Kebutuhan bulan ini sudah terpenuhi** di tab Ta'awun; hapus centangnya di awal bulan berikutnya.
+- **Data lama:** tabel bab, tes, ujian, dan sertifikat dari versi pertama tetap ada di database tetapi tidak dipakai lagi oleh halaman kelas.
 
-## Mengubah materi atau soal
+## Biaya
 
-Semua materi diatur dari panel admin, tab **Materi**, tanpa menyentuh kode:
-
-- **Bab:** judul, judul Arab (boleh kosong), isi materi, dan tautan audio MP3 (boleh kosong). Di kolom isi, tulis satu paragraf per baris. Awali baris dengan `- ` untuk membuat daftar. Baris yang ditulis dengan huruf Arab otomatis tampil sebagai kotak dalil.
-- **Soal:** setiap bab memiliki soal pilihan ganda (2 sampai 4 pilihan). Tandai huruf jawaban yang benar. Urutan pilihan diacak otomatis untuk setiap peserta.
-- Setiap bab perlu **minimal satu soal**, karena bab berikutnya baru terbuka setelah tes bab sebelumnya dikerjakan.
-- Bab baru selalu ditambahkan di akhir. Hanya bab terakhir yang bisa dihapus, dan nilai tes bab itu ikut terhapus.
-- Materi yang terpasang di awal, "Adab Menuntut Ilmu" (4 bab), hanyalah contoh. Silakan periksa dan ganti sesuai materi kajian Ustadz.
+Dengan Gemini versi gratis tidak ada biaya AI. Untuk kelas yang sangat ramai, kuota gratis bisa habis di jam sibuk; koreksi yang tertunda bisa diulang dari tab **Koreksi**.
